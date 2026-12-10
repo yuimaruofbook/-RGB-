@@ -16,6 +16,15 @@
   html{scroll-behavior:smooth}
   .btnlink{display:inline-block;border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;text-decoration:none}
   .btnlink:hover{border-color:var(--accent);color:var(--accent)}
+  [data-theme="dark"]{--bg:#14181f;--card:#1e242e;--ink:#e5e9f0;--muted:#9aa3b2;--line:#39414f;--accent:#60a5fa;--good:#4ade80;--warn:#fbbf24;--bad:#f87171;--bad-bg:#7f1d1d;--warn-bg:#713f12}
+  [data-theme="dark"] textarea,[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] button,[data-theme="dark"] .btnlink,[data-theme="dark"] .drop,[data-theme="dark"] .stat,[data-theme="dark"] #decodedText,[data-theme="dark"] .pix,[data-theme="dark"] #bookViewer,[data-theme="dark"] #paperViewer{background:#14181f;color:var(--ink);border-color:var(--line)}
+  [data-theme="dark"] #codeDecodedText{background:#14181f!important;color:var(--ink);border-color:var(--line)}
+  [data-theme="dark"] button.primary{background:var(--accent);border-color:var(--accent);color:#0b1220}
+  [data-theme="dark"] .badge{background:#1e3a5f;color:#bfdbfe}
+  [data-theme="dark"] #bookViewer pre,[data-theme="dark"] #bookViewer code{background:#2a3038}
+  [data-theme="dark"] .checker{background:repeating-conic-gradient(#2a3038 0% 25%, #1e242e 0% 50%) 0 0/16px 16px}
+  [data-theme="dark"] #bookViewer:fullscreen,[data-theme="dark"] #paperViewer:fullscreen{background:#14181f}
+  [data-theme="dark"] #paperAbstractBox{background:#16283f!important;border-color:#2b4a73!important}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
   .bar{height:8px;background:linear-gradient(90deg,#ef4444 0 33%,#22c55e 33% 66%,#3b82f6 66% 100%)}
   header{max-width:1180px;margin:0 auto;padding:28px 20px 8px}
@@ -30,7 +39,7 @@
   h2{font-size:17px;margin:0 0 12px;border-bottom:2px solid var(--line);padding-bottom:8px}
   h3{font-size:14px;margin:16px 0 6px}
   label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
-  textarea,input[type="text"],select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;color:var(--ink)}
+  textarea,input[type="text"],input[type="search"],input[type="number"],select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;color:var(--ink)}
   textarea{font-family:var(--mono);font-size:13px;resize:vertical}
   select{width:auto}
   button{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
@@ -44,13 +53,22 @@
   .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:#e0e7ff;color:#3730a3}
   .badge.bad{background:var(--bad-bg);color:var(--bad)}
   .badge.ok{background:#dcfce7;color:var(--good)}
-  .badge.warnb{background:var(--warn-bg);color:var(--warn)}
   .warningsBox{display:none;background:var(--warn-bg);border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:13px}
   .warningsBox ul{margin:4px 0;padding-left:18px}
   .drop{border:2px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;color:var(--muted);margin:12px 0;background:#fff}
   .drop.drag{border-color:var(--accent);background:#eff6ff;color:var(--accent)}
   .drop img{max-width:100%;max-height:160px;border-radius:8px;border:1px solid var(--line)}
   .checker{background:repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%) 0 0/16px 16px}
+  #bookViewer,#paperViewer{position:relative;max-height:55vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-size:18px;text-align:left;font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho",YuMincho,"Noto Serif JP",serif;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 26px}
+  #bookViewer mark,#paperViewer mark{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
+  #bookViewer mark.current,#paperViewer mark.current{background:#f59e0b;color:#fff}
+  #bookViewer.vertical{writing-mode:vertical-rl;height:55vh;max-height:55vh}
+  #bookViewer.font-sans,#paperViewer.font-sans{font-family:var(--sans)}
+  #bookViewer.font-mono,#paperViewer.font-mono{font-family:var(--mono);letter-spacing:0}
+  #bookViewer:fullscreen,#paperViewer:fullscreen{max-height:none;height:100%;border-radius:0}
+  #bookViewer h1{font-size:1.5em;margin:.5em 0}#bookViewer h2{font-size:1.3em;margin:.5em 0}#bookViewer h3{font-size:1.12em;margin:.5em 0}
+  #bookViewer p{margin:.55em 0}#bookViewer pre{background:#f3f4f6;border-radius:8px;padding:12px;overflow:auto;white-space:pre-wrap}
+  #bookViewer code{font-family:var(--mono);font-size:.9em;background:#f3f4f6;border-radius:4px;padding:0 4px}
   h4{margin:12px 0 2px;font-size:13px}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
   @media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
@@ -72,25 +90,66 @@
   .pix .lab{font-size:11px;margin-top:2px}
   .pix.pad{opacity:.65}
   pre.out{background:#111827;color:#e5e7eb;border-radius:10px;padding:12px;font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;margin:6px 0}
-  details summary{cursor:pointer;font-weight:700}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .check{display:flex;gap:8px;align-items:flex-start;margin:12px 0}
   .check input{margin-top:4px}
   .check label{margin:0;color:var(--ink);font-size:13.5px}
+  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;text-decoration:none}
+  .skip:focus{left:0}
+  .topbar{position:sticky;top:0;z-index:50;display:flex;gap:8px;align-items:center;overflow-x:auto;padding:10px 16px;background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+  .topbar::-webkit-scrollbar{display:none}
+  .topbar .btnlink,.topbar button{white-space:nowrap;flex:0 0 auto}
+  .topbar .spacer{flex:1 0 8px}
+  section.card{scroll-margin-top:72px}
+  button{min-height:40px;font-weight:600}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  textarea:focus,input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+  #decodedText{font-size:17px;line-height:1.75}
+  #bookViewer,#paperViewer{width:min(78ch,100%);margin-inline:auto}
+  #bookViewer.vertical{width:auto}
+  .drop{padding:22px}
+  .drop:hover{border-color:var(--accent)}
+  .drop{cursor:pointer}
+  main>*,.row>*{min-width:0}
+  body{overflow-x:clip}
+  @media (max-width:640px){
+    textarea,input,select{font-size:16px}
+    section.card{padding:16px}
+    header{padding-top:18px}
+    .formula{white-space:normal}
+    #bookViewer,#paperViewer{padding:16px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+  @media print{
+    .topbar,header,footer,.bar,button,input,select,textarea{display:none!important}
+    section.card{box-shadow:none;border:none}
+    #bookViewer,#paperViewer{max-height:none;overflow:visible;width:auto}
+  }
   footer{max-width:1180px;margin:0 auto;padding:0 20px 32px;color:var(--muted);font-size:12.5px}
 </style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("pixelReader:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}</script>
 </head>
 <body>
 <div class="bar"></div>
+<a class="skip" href="#imageCard">コンテンツへスキップ</a>
+<nav class="topbar" aria-label="ページ内移動">
+  <a class="btnlink" href="#imageCard">↓ 画像→テキスト</a>
+  <a class="btnlink" href="#encoderCard">↓ テキスト→画像</a>
+  <a class="btnlink" href="#inputCard">↓ コード→RGB</a>
+  <a class="btnlink" href="#bookCard">↓ 本を読む</a>
+  <a class="btnlink" href="#paperCard">↓ 論文をRGB化</a>
+  <span class="spacer"></span>
+  <button type="button" id="themeToggle">🌙 ダーク表示</button>
+</nav>
 <header>
   <h1>RGB文字コード・デコーダ <span class="badge">Pixel</span></h1>
   <p>「RGBで出力された文字データ」を UTF-8 テキストに戻して読むための変換ツールです。</p>
   <div class="formula">UTF-8 bytes → 3バイトずつ [R,G,B] 画素 → 3の倍数に満たなければ末尾を 0x00 でパディング</div>
   <p class="note">マルチバイト文字（日本語・絵文字）は画素境界を跨ぐことがあります。そのためデコード時は画素ごとに分けず、全バイトを1本の <code>Uint8Array</code> に結合して <code>TextDecoder("utf-8")</code> で一括デコードします。</p>
-  <nav class="row" aria-label="ページ内移動">
-    <a class="btnlink" href="#imageCard">↓ 画像を挿入してテキストに変換</a>
-    <a class="btnlink" href="#encoderCard">↓ テキストを画像にする（PNG / SVG）</a>
-    <a class="btnlink" href="#inputCard">↓ コード表記をRGBに変換して読む</a>
-  </nav>
 </header>
 
 <main>
@@ -99,9 +158,9 @@
     <h2>1. 画像を挿入 → テキストに変換</h2>
     <h3>画像を挿入</h3>
     <div class="drop" id="dropZone">
-      <div id="dropHint">ここに画像をドラッグ＆ドロップ、または
+      <div id="dropHint">ここに画像をドラッグ＆ドロップ（クリックでも選択できます）、または
         <button type="button" id="fileButton">ファイルを選択</button>
-        <input type="file" id="fileInput" accept="image/*" hidden>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
       </div>
       <img id="imagePreview" alt="読み込み画像のプレビュー" style="display:none">
       <div id="imageInfo" class="note" style="margin-top:8px"></div>
@@ -109,6 +168,7 @@
         <button type="button" id="clearImage">画像をクリア</button>
       </div>
     </div>
+    <div id="batchList" style="display:none;margin:10px 0"></div>
     <div class="check">
       <input type="checkbox" id="skipTransparent" checked>
       <label for="skipTransparent">
@@ -121,6 +181,7 @@
     <div class="row wrap" style="justify-content:space-between">
       <span class="note">現在の入力元: <span class="badge" id="sourceBadge">テキスト</span> <span class="note" id="formatInfo"></span></span>
       <button type="button" class="primary" id="copyDecoded">テキストをコピー</button>
+      <button type="button" id="downloadDecoded">テキストをダウンロード</button>
     </div>
     <label>変換後の UTF-8 テキスト</label>
     <div id="decodedText"><span class="placeholder">RGBデータを入力すると、ここにテキストがリアルタイム表示されます。</span></div>
@@ -155,7 +216,7 @@
       <button type="button" class="primary" id="downloadSvg">SVGでダウンロード</button>
     </div>
     <div class="checker" style="display:inline-block;border:1px solid var(--line);border-radius:10px;line-height:0">
-      <canvas id="encodePreview" width="1" height="1" style="image-rendering:pixelated;width:360px;max-width:100%;height:auto;display:block"></canvas>
+      <canvas id="encodePreview" role="img" aria-label="生成画像のプレビュー" width="1" height="1" style="image-rendering:pixelated;width:360px;max-width:100%;height:auto;display:block"></canvas>
     </div>
 
     <h3>テキスト形式でも出力する</h3>
@@ -210,7 +271,11 @@
     <input type="number" id="codeCols" min="1" max="4096" placeholder="自動" style="width:140px">
     <p class="note" id="codeInfo">コード表記を貼り付けると、RGB画素としてここに表示されます。</p>
     <div class="checker" style="display:inline-block;border:1px solid var(--line);border-radius:10px;line-height:0">
-      <canvas id="codePixelPreview" width="1" height="1" style="image-rendering:pixelated;width:360px;max-width:100%;height:auto;display:block"></canvas>
+      <canvas id="codePixelPreview" role="img" aria-label="RGB画素プレビュー" width="1" height="1" style="image-rendering:pixelated;width:360px;max-width:100%;height:auto;display:block"></canvas>
+    </div>
+    <div class="row">
+      <button type="button" class="primary" id="codeDownloadPng" disabled>RGB画像をPNGでダウンロード</button>
+      <button type="button" id="codeDownloadSvg" disabled>RGB画像をSVGでダウンロード</button>
     </div>
 
     <h3>変換後のテキスト</h3>
@@ -236,9 +301,96 @@
     <div class="row"><button type="button" data-copy-code="numbers">コピー</button></div>
   </section>
 
+  <!-- 読書ビューワ -->
+  <section class="card full" id="bookCard">
+    <h2>4. 読書ビューワ（本を読み込んでRGBに変換）</h2>
+    <p class="note">本ファイル（.txt / .md / .epub / .pdf）を取り込んでそのまま読み、RGB表記やRGB画像に変換できます。テキストファイルはUTF-8／Shift_JIS自動判定、EPUBとPDFからはテキストを抽出します（スキャン画像のみのPDFからは抽出できません）。Markdownは見出し・太字・箇条書きを整形して表示します。</p>
+    <div class="row">
+      <button type="button" class="primary" id="bookFileButton">本のファイルを選択（.txt / .md / .epub / .pdf）</button>
+      <input type="file" id="bookFileInput" accept=".txt,.md,.epub,.pdf,text/plain,text/markdown,application/epub+zip,application/pdf" hidden>
+      <label style="display:inline;margin:0" for="bookFontSize">文字サイズ</label>
+      <select id="bookFontSize">
+        <option value="16">小</option>
+        <option value="18" selected>中</option>
+        <option value="22">大</option>
+        <option value="28">特大</option>
+      </select>
+      <label style="display:inline;margin:0" for="bookFontFamily">書体</label>
+      <select id="bookFontFamily">
+        <option value="serif" selected>明朝</option>
+        <option value="sans">ゴシック</option>
+        <option value="mono">等幅</option>
+      </select>
+      <span class="check" style="display:inline-flex;margin:0">
+        <input type="checkbox" id="bookVertical">
+        <label for="bookVertical" style="margin:0">縦書きで読む</label>
+      </span>
+      <label style="display:inline;margin:0" for="bookSearch">検索</label>
+      <input type="search" id="bookSearch" placeholder="本文を検索" style="width:160px">
+      <button type="button" id="bookSearchPrev">↑ 前へ</button>
+      <button type="button" id="bookSearchNext">↓ 次へ</button>
+      <span class="note" id="bookSearchCount"></span>
+    </div>
+    <p class="note" id="bookInfo">本を読み込むと、ここにファイル名・文字数・行数・RGB画素数が表示されます。</p>
+    <div class="drop" id="bookDropZone" style="text-align:left;padding:10px">
+      <article id="bookViewer">ここに本のファイル（.txt / .md / .epub / .pdf）をドロップするか、「本のファイルを選択」から読み込んでください。読み込んだ本がここに表示されます。</article>
+    </div>
+    <div class="row">
+      <button type="button" class="primary" id="bookToRgbDownload" disabled>RGB表記に変換してダウンロード</button>
+      <button type="button" id="bookToEncoder" disabled>RGB画像に変換（エンコーダへ）</button>
+      <button type="button" id="bookToCodeInput" disabled>コード変換欄に流し込む</button>
+      <button type="button" id="bookToEpub" disabled>EPUBでダウンロード</button>
+      <button type="button" class="ttsBtn" id="bookTts" disabled>読み上げ</button>
+      <select id="bookTtsRate" aria-label="読み上げ速度"><option value="0.8">遅く</option><option value="1" selected>普通</option><option value="1.3">速く</option></select>
+      <span class="note" id="bookProgress"></span>
+      <button type="button" id="bookFullscreen">全画面で読む</button>
+    </div>
+  </section>
+
+  <!-- 論文を読み込んでRGB化 -->
+  <section class="card full" id="paperCard">
+    <h2>5. 論文を読み込んでRGB化</h2>
+    <p class="note">論文ファイル（.pdf / .tex / .txt / .md / .epub）を取り込むと、タイトル・著者・ページ数・要旨を表示し、そのままRGB表記やRGB画像に変換できます。PDFはテキスト抽出方式のため、スキャン画像のみの論文からは抽出できません。</p>
+    <div class="row">
+      <button type="button" class="primary" id="paperFileButton">論文ファイルを選択（.pdf / .tex / .txt / .md / .epub）</button>
+      <input type="file" id="paperFileInput" accept=".pdf,.tex,.txt,.md,.epub,application/pdf,text/plain,text/markdown,application/epub+zip" hidden>
+      <label style="display:inline;margin:0" for="paperSearch">検索</label>
+      <input type="search" id="paperSearch" placeholder="本文を検索" style="width:160px">
+      <button type="button" id="paperSearchPrev">↑ 前へ</button>
+      <button type="button" id="paperSearchNext">↓ 次へ</button>
+      <span class="note" id="paperSearchCount"></span>
+      <label style="display:inline;margin:0" for="paperFontFamily">書体</label>
+      <select id="paperFontFamily">
+        <option value="serif" selected>明朝</option>
+        <option value="sans">ゴシック</option>
+        <option value="mono">等幅</option>
+      </select>
+    </div>
+    <div class="drop" id="paperDropZone" style="text-align:left;padding:10px">
+      <h3 id="paperTitle" style="margin-top:4px">論文を読み込むとタイトルが表示されます</h3>
+      <p class="note" id="paperMeta"></p>
+      <div id="paperAbstractBox" hidden style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 16px;margin:10px 0">
+        <h4 style="margin:0 0 6px">要旨（Abstract）</h4>
+        <p id="paperAbstract" style="margin:0;white-space:pre-wrap"></p>
+      </div>
+      <article id="paperViewer">ここに論文ファイルをドロップするか、「論文ファイルを選択」から読み込んでください。抽出された論文テキストがここに表示されます。</article>
+    </div>
+    <p class="note" id="paperInfo">論文を読み込むと、ここに文字数・行数・RGB画素数が表示されます。</p>
+    <div class="row">
+      <button type="button" class="primary" id="paperToRgbDownload" disabled>RGB表記に変換してダウンロード</button>
+      <button type="button" id="paperToEncoder" disabled>RGB画像に変換（エンコーダへ）</button>
+      <button type="button" id="paperToCodeInput" disabled>コード変換欄に流し込む</button>
+      <button type="button" id="paperToEpub" disabled>EPUBでダウンロード</button>
+      <button type="button" class="ttsBtn" id="paperTts" disabled>読み上げ</button>
+      <select id="paperTtsRate" aria-label="読み上げ速度"><option value="0.8">遅く</option><option value="1" selected>普通</option><option value="1.3">速く</option></select>
+      <span class="note" id="paperProgress"></span>
+      <button type="button" id="paperFullscreen">全画面で読む</button>
+    </div>
+  </section>
+
   <!-- 統計・検査 -->
   <section class="card full">
-    <h2>4. 統計・ピクセル＆バイト検査ビュー</h2>
+    <h2>6. 統計・ピクセル＆バイト検査ビュー</h2>
     <div class="stats">
       <div class="stat"><div class="k">画素数</div><div class="v" id="statPixels">0</div></div>
       <div class="stat"><div class="k">総バイト数（パディング含む）</div><div class="v" id="statBytes">0</div></div>
@@ -263,8 +415,9 @@
 /*PURE_START*/
 // ---------- 純粋関数（DOM非依存） ----------
 const hex2 = n => n.toString(16).padStart(2, "0");
+function countCodePoints(str) { let n = 0; for (const _ of str) n++; return n; }
 const clampByte = (v, warnings, label) => {
-  if (v < 0 || v > 255) { warnings.push(`範囲外の値 ${v}（${label}）を ${Math.max(0, Math.min(255, v))} に丸めました`); return Math.max(0, Math.min(255, v)); }
+  if (v < 0 || v > 255) { if (warnings.length < 20) warnings.push(`範囲外の値 ${v}（${label}）を ${Math.max(0, Math.min(255, v))} に丸めました`); return Math.max(0, Math.min(255, v)); }
   return v;
 };
 function pushTriplet(arr, r, g, b, warnings, label) { arr.push(clampByte(r, warnings, label), clampByte(g, warnings, label), clampByte(b, warnings, label)); }
@@ -285,6 +438,7 @@ function parsePixelText(input, mode) {
   const text = (input || "").trim();
   if (!text) return { bytes: new Uint8Array(0), format: "（空）", warnings };
   let resolved = mode || "auto";
+  const wasAuto = resolved === "auto";
   if (resolved === "auto") {
     if (/rgba?\s*\(/i.test(text)) resolved = "rgb";
     else if (/#[0-9a-fA-F]{3,6}\b/.test(text)) resolved = "hexHash";
@@ -325,6 +479,14 @@ function parsePixelText(input, mode) {
     const nums = text.match(/-?\d+/g) || [];
     if (!nums.length) warnings.push("数値が見つかりませんでした");
     nums.forEach((s, i) => arr.push(clampByte(parseInt(s, 10), warnings, `${i + 1}番目の数値 ${s}`)));
+  }
+  if (!arr.length && wasAuto && resolved !== "numbers") {
+    const nums = text.match(/-?\d+/g) || [];
+    if (nums.length) {
+      warnings.push("自動判定した形式では読み取れなかったため、数値の羅列として再試行しました");
+      format += "（数値として再試行）";
+      nums.forEach((s, i) => arr.push(clampByte(parseInt(s, 10), warnings, `${i + 1}番目の数値 ${s}`)));
+    }
   }
   if (arr.length % 3 !== 0) {
     warnings.push(`バイト数が3の倍数ではありません（${arr.length}バイト）。末尾に 0x00 を ${3 - (arr.length % 3)} バイト補完して画素に揃えました`);
@@ -404,7 +566,11 @@ function classifyChar(seg) {
 const isControlCp = cp => cp !== null && cp !== undefined && ((cp < 32 && cp !== 9 && cp !== 10 && cp !== 13) || cp === 127);
 
 // ---------- 文章→画像（形マスク） ----------
+const shapeMaskCache = new Map();
 function shapeMask(shape, W, H) {
+  const cacheKey = shape + ":" + W + "x" + H;
+  const cached = shapeMaskCache.get(cacheKey);
+  if (cached) return cached;
   const mask = new Array(W * H).fill(false);
   const m = Math.min(W, H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -422,12 +588,14 @@ function shapeMask(shape, W, H) {
     } else inside = true; // rect
     mask[y * W + x] = inside;
   }
+  if (shapeMaskCache.size > 256) shapeMaskCache.clear();
+  shapeMaskCache.set(cacheKey, mask);
   return mask;
 }
 
 // UTF-8バイト列を画素化し、形マスクのラスター順に流し込んだグリッドを作る
-function buildShapeImage(bytes, shape, rectWidth) {
-  const { pixels, padCount } = bytesToPixels(bytes);
+function buildShapeImage(bytes, shape, rectWidth, pixelsOpt) {
+  const { pixels, padCount } = pixelsOpt ? { pixels: pixelsOpt, padCount: Math.ceil(bytes.length / 3) * 3 - bytes.length } : bytesToPixels(bytes);
   const need = pixels.length;
   let W, H, mask;
   if (shape === "rect") {
@@ -501,8 +669,8 @@ function buildSvgString(img, faintBg) {
 }
 
 // バイト列→各種コード表記（rgb(...) / JSON / HEX / 数値列）
-function bytesToCodeFormats(bytes) {
-  const { pixels, paddedBytes } = bytesToPixels(bytes);
+function bytesToCodeFormats(bytes, pixelsOpt, paddedOpt) {
+  const { pixels, paddedBytes } = pixelsOpt ? { pixels: pixelsOpt, paddedBytes: paddedOpt || bytes } : bytesToPixels(bytes);
   return {
     rgb: pixels.map(p => `rgb(${p[0]}, ${p[1]}, ${p[2]})`).join(" "),
     json: JSON.stringify(pixels),
@@ -514,12 +682,492 @@ function pixelGridDims(count, cols) {
   const c = cols && cols > 0 ? Math.floor(cols) : Math.max(1, Math.ceil(Math.sqrt(count || 1)));
   return { cols: c, rows: Math.max(1, Math.ceil(count / c)) };
 }
+function findMatches(text, query) {
+  const out = [];
+  if (!query) return out;
+  const hay = text.toLowerCase(), needle = query.toLowerCase();
+  let i = 0;
+  while (true) {
+    const idx = hay.indexOf(needle, i);
+    if (idx < 0) break;
+    out.push(idx);
+    i = idx + Math.max(1, needle.length);
+  }
+  return out;
+}
+function splitHighlight(text, query) {
+  const matches = findMatches(text, query);
+  if (!matches.length) return text ? [{ text, hit: false }] : [];
+  const parts = []; let pos = 0;
+  for (const idx of matches) {
+    if (idx > pos) parts.push({ text: text.slice(pos, idx), hit: false });
+    parts.push({ text: text.slice(idx, idx + query.length), hit: true });
+    pos = idx + query.length;
+  }
+  if (pos < text.length) parts.push({ text: text.slice(pos), hit: false });
+  return parts;
+}
+// 本ファイル（テキスト）のバイト列を文字列化: UTF-8優先、失敗したらShift_JIS
+function decodeBookBuffer(buf) {
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+  catch (e) { return new TextDecoder("shift_jis").decode(buf); }
+}
+
+// ---------- EPUB（ZIP）/ PDF テキスト抽出 ----------
+async function inflateBytes(bytes, format) {
+  try {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  } catch (e) { return null; }
+}
+function latin1Decode(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.slice(i, i + 8192));
+  return s;
+}
+function parseZipEntries(bytes) {
+  const u16 = o => bytes[o] | (bytes[o + 1] << 8);
+  const u32 = o => (bytes[o] | (bytes[o + 1] << 8) | (bytes[o + 2] << 16) | (bytes[o + 3] << 24)) >>> 0;
+  let eocd = -1;
+  for (let i = bytes.length - 22; i >= 0; i--) if (u32(i) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("ZIPの終了レコードが見つかりません");
+  const total = u16(eocd + 10); let p = u32(eocd + 16);
+  const entries = []; const dec = new TextDecoder("utf-8");
+  for (let n = 0; n < total; n++) {
+    if (u32(p) !== 0x02014b50) break;
+    const method = u16(p + 10), compSize = u32(p + 20), nameLen = u16(p + 28), extraLen = u16(p + 30), commentLen = u16(p + 32), localOff = u32(p + 42);
+    if (compSize !== 0xffffffff && localOff !== 0xffffffff) entries.push({ name: dec.decode(bytes.slice(p + 46, p + 46 + nameLen)), method, compSize, localOff });
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+async function unzipEpubFiles(bytes) {
+  if (typeof DecompressionStream === "undefined") throw new Error("このブラウザはZIP展開に対応していません");
+  const u16 = o => bytes[o] | (bytes[o + 1] << 8);
+  const map = new Map();
+  for (const e of parseZipEntries(bytes)) {
+    const dataStart = e.localOff + 30 + u16(e.localOff + 26) + u16(e.localOff + 28);
+    const comp = bytes.slice(dataStart, dataStart + e.compSize);
+    let data;
+    if (e.method === 0) data = comp;
+    else if (e.method === 8) { data = await inflateBytes(comp, "deflate-raw"); if (!data) throw new Error("ZIPの解凍に失敗しました: " + e.name); }
+    else throw new Error("未対応のZIP圧縮方式です: " + e.name);
+    map.set(e.name, data);
+  }
+  return map;
+}
+function htmlToText(html) {
+  let t = html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<head[\s\S]*?<\/head>/gi, " ")
+    .replace(/<(p|div|h[1-6]|li|section|article)(\s[^>]*)?>/gi, "\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|h[1-6]|li|tr|section|article)>/gi, "\n")
+    .replace(/<[^>]+>/g, "");
+  t = t
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+  return t.split("\n").map(l => l.replace(/[ \t]+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function resolveEpubPath(baseDir, href) {
+  try { href = decodeURIComponent(href); } catch (e) { /* そのまま使う */ }
+  href = href.split("#")[0];
+  const parts = (baseDir ? baseDir.replace(/\/$/, "") + "/" : "").split("/").concat(href.split("/"));
+  const out = [];
+  for (const part of parts) { if (!part || part === ".") continue; if (part === "..") out.pop(); else out.push(part); }
+  return out.join("/");
+}
+async function extractEpubText(buf) {
+  const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  const files = await unzipEpubFiles(bytes);
+  const dec = new TextDecoder("utf-8");
+  const container = files.get("META-INF/container.xml");
+  if (!container) throw new Error("EPUBの container.xml が見つかりません");
+  const opfPath = (dec.decode(container).match(/full-path="([^"]+)"/) || [])[1];
+  if (!opfPath || !files.has(opfPath)) throw new Error("EPUBのOPFファイルが見つかりません");
+  const opfText = dec.decode(files.get(opfPath));
+  const opfDir = opfPath.includes("/") ? opfPath.slice(0, opfPath.lastIndexOf("/")) : "";
+  const manifest = new Map();
+  for (const tag of opfText.matchAll(/<item\b[^>]*>/g)) {
+    const id = (tag[0].match(/\bid="([^"]+)"/) || [])[1];
+    const href = (tag[0].match(/\bhref="([^"]+)"/) || [])[1];
+    const mt = (tag[0].match(/\bmedia-type="([^"]+)"/) || [])[1];
+    if (id && href) manifest.set(id, { href, mt });
+  }
+  const refs = [...opfText.matchAll(/<itemref\b[^>]*\bidref="([^"]+)"/g)].map(x => x[1]);
+  let hrefs = refs.map(id => manifest.get(id) && manifest.get(id).href).filter(Boolean);
+  if (!hrefs.length) hrefs = [...manifest.values()].filter(v => !v.mt || /xhtml|html/.test(v.mt)).map(v => v.href);
+  const parts = [];
+  for (const href of hrefs) {
+    const data = files.get(resolveEpubPath(opfDir, href)) || files.get(href);
+    if (data) { const t = htmlToText(dec.decode(data)); if (t) parts.push(t); }
+  }
+  return parts.join("\n\n");
+}
+function cmapUnicode(hex) {
+  if (hex.length % 2) hex = "0" + hex;
+  const b = [];
+  for (let i = 0; i < hex.length; i += 2) b.push(parseInt(hex.slice(i, i + 2), 16) || 0);
+  try { return new TextDecoder("utf-16be").decode(Uint8Array.from(b)); }
+  catch (e) { let s = ""; for (let i = 0; i < hex.length; i += 4) s += String.fromCodePoint(parseInt(hex.slice(i, i + 4), 16) || 0); return s; }
+}
+function parseToUnicodeCMap(s, map) {
+  map = map || new Map();
+  for (const block of s.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
+    for (const m of block[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g)) map.set(parseInt(m[1], 16), cmapUnicode(m[2]));
+  }
+  for (const block of s.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
+    for (const line of block[1].split(/\r\n|\r|\n/)) {
+      const arr = line.match(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([^\]]*)\]/);
+      if (arr) {
+        const lo = parseInt(arr[1], 16);
+        [...arr[3].matchAll(/<([0-9A-Fa-f]+)>/g)].forEach((x, k) => map.set(lo + k, cmapUnicode(x[1])));
+        continue;
+      }
+      const rng = line.match(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/);
+      if (rng) {
+        const lo = parseInt(rng[1], 16), hi = parseInt(rng[2], 16), dst = rng[3];
+        const base = parseInt(dst.slice(-4), 16), prefix = dst.slice(0, -4);
+        for (let c = lo; c <= hi; c++) map.set(c, cmapUnicode(prefix + ((base + (c - lo)) & 0xffff).toString(16).padStart(4, "0")));
+      }
+    }
+  }
+  return map;
+}
+function decodePdfBytes(bytes, cmap) {
+  if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+    try { return new TextDecoder("utf-16be").decode(Uint8Array.from(bytes)); } catch (e) { /* latin1へ */ }
+  }
+  if (cmap && cmap.size && bytes.length >= 2 && bytes.length % 2 === 0) {
+    let out = "", hit = false;
+    for (let i = 0; i < bytes.length; i += 2) {
+      const code = (bytes[i] << 8) | bytes[i + 1];
+      if (cmap.has(code)) { out += cmap.get(code); hit = true; }
+      else if (code < 128) out += String.fromCharCode(code);
+    }
+    if (hit) return out;
+  }
+  try { return new TextDecoder("windows-1252").decode(Uint8Array.from(bytes)); }
+  catch (e) { return latin1Decode(Uint8Array.from(bytes)); }
+}
+function parsePdfLiteral(s, i) {
+  let depth = 1, bytes = [], j = i + 1;
+  while (j < s.length && depth > 0) {
+    const ch = s[j];
+    if (ch === "\\") {
+      const n = s[j + 1];
+      if (n === undefined) { j++; break; }
+      if (n >= "0" && n <= "7") {
+        let oct = n, k = j + 2;
+        while (k < s.length && oct.length < 3 && s[k] >= "0" && s[k] <= "7") { oct += s[k]; k++; }
+        bytes.push(parseInt(oct, 8) & 255); j = k; continue;
+      }
+      if (n === "\n") { j += 2; continue; }
+      if (n === "\r") { j += s[j + 2] === "\n" ? 3 : 2; continue; }
+      const escMap = { n: 10, r: 13, t: 9, b: 8, f: 12, "(": 40, ")": 41, "\\": 92 };
+      bytes.push(escMap[n] !== undefined ? escMap[n] : n.charCodeAt(0) & 255); j += 2; continue;
+    }
+    if (ch === "(") { depth++; bytes.push(40); j++; continue; }
+    if (ch === ")") { depth--; if (depth === 0) { j++; break; } bytes.push(41); j++; continue; }
+    if (ch === "\r") { if (s[j + 1] === "\n") j++; bytes.push(10); j++; continue; }
+    bytes.push(ch.charCodeAt(0) & 255); j++;
+  }
+  return [bytes, j];
+}
+
+function matApply(m, x, y) { return { x: m[0] * x + m[2] * y + m[4], y: m[1] * x + m[3] * y + m[5] }; }
+// first を適用してから second を適用する合成行列
+function matMul(first, second) {
+  return [
+    second[0] * first[0] + second[2] * first[1],
+    second[1] * first[0] + second[3] * first[1],
+    second[0] * first[2] + second[2] * first[3],
+    second[1] * first[2] + second[3] * first[3],
+    second[0] * first[4] + second[2] * first[5] + second[4],
+    second[1] * first[4] + second[3] * first[5] + second[5]
+  ];
+}
+function estimatePdfTextWidth(text, size) {
+  const fs = size && size > 0 ? size : 12; let w = 0;
+  for (const ch of text) w += fs * (ch.codePointAt(0) > 0x2e7f ? 1 : 0.5);
+  return w;
+}
+// 行を座標から読む順に並べ直す（2カラムでは左カラム→右カラム、段落を跨ぐ行はその高さ位置に挿入）
+function orderPdfLines(lines, pageWidth) {
+  const valid = lines.filter(l => l.text && l.text.trim());
+  if (valid.length < 2) return valid.map(l => l.text.trim());
+  const maxX = Math.max(...valid.map(l => l.x + (l.width || 0)));
+  const W = pageWidth && pageWidth > 0 ? pageWidth : maxX * 1.08;
+  const mid = W / 2;
+  const left = [], right = [], span = [];
+  for (const l of valid) {
+    if (l.x < mid && l.x + (l.width || 0) > mid + 8) span.push(l);
+    else if (l.x >= mid) right.push(l);
+    else left.push(l);
+  }
+  const byY = (a, b) => b.y - a.y || a.x - b.x;
+  if (right.length < 2 || right.length < Math.max(1, left.length * 0.15)) return valid.slice().sort(byY).map(l => l.text.trim());
+  span.sort(byY);
+  const out = [], used = new Set();
+  let upper = Infinity;
+  const flush = lo => {
+    for (const l of left.filter(l => l.y < upper && l.y > lo).sort(byY)) { out.push(l.text.trim()); used.add(l); }
+    for (const l of right.filter(l => l.y < upper && l.y > lo).sort(byY)) { out.push(l.text.trim()); used.add(l); }
+  };
+  for (const s of span) { flush(s.y); out.push(s.text.trim()); used.add(s); upper = s.y; }
+  flush(-Infinity);
+  for (const l of valid.filter(l => !used.has(l)).sort(byY)) out.push(l.text.trim());
+  return out;
+}
+function parsePdfContentLines(s, cmap) {
+  const out = []; let line = "", operand = null, nums = [];
+  let Tm = [1, 0, 0, 1, 0, 0], Tlm = [1, 0, 0, 1, 0, 0], CTM = [1, 0, 0, 1, 0, 0], ctmStack = [];
+  let fontSize = 12, leading = 0, lineX = 0, lineY = 0, lineSize = 12;
+  const newline = () => {
+    if (line) out.push({ x: lineX, y: lineY, size: lineSize, text: line, width: estimatePdfTextWidth(line, lineSize) });
+    line = "";
+  };
+  const showText = t => {
+    if (!line) { const p = matApply(CTM, Tm[4], Tm[5]); lineX = p.x; lineY = p.y; lineSize = fontSize || 12; }
+    line += t;
+    Tm = matMul([1, 0, 0, 1, estimatePdfTextWidth(t, fontSize), 0], Tm);
+  };
+  const moveLine = (tx, ty) => {
+    const a = Tlm[0], b = Tlm[1], c = Tlm[2], d = Tlm[3], e = Tlm[4], f = Tlm[5];
+    Tlm = [a, b, c, d, a * tx + c * ty + e, b * tx + d * ty + f];
+    Tm = Tlm.slice();
+  };
+  function parseHex(i) {
+    let hex = "", j = i + 1;
+    while (j < s.length && s[j] !== ">") { if (!/\s/.test(s[j])) hex += s[j]; j++; }
+    if (hex.length % 2) hex += "0";
+    const bytes = [];
+    for (let k = 0; k < hex.length; k += 2) bytes.push(parseInt(hex.slice(k, k + 2), 16) || 0);
+    return [bytes, j + 1];
+  }
+  let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (ch === "(") { const r = parsePdfLiteral(s, i); operand = { text: decodePdfBytes(r[0], cmap) }; nums = []; i = r[1]; continue; }
+    if (ch === "<" && s[i + 1] !== "<") { const r = parseHex(i); operand = { text: decodePdfBytes(r[0], cmap) }; nums = []; i = r[1]; continue; }
+    if (ch === "[") {
+      const parts = []; let j = i + 1;
+      while (j < s.length && s[j] !== "]") {
+        if (s[j] === "(") { const r = parsePdfLiteral(s, j); parts.push(decodePdfBytes(r[0], cmap)); j = r[1]; continue; }
+        if (s[j] === "<" && s[j + 1] !== "<") { const r = parseHex(j); parts.push(decodePdfBytes(r[0], cmap)); j = r[1]; continue; }
+        const m = /^-?\d*\.?\d+/.exec(s.slice(j));
+        if (m && m[0] && m[0] !== "-") { if (parseFloat(m[0]) <= -200) parts.push(" "); j += m[0].length; continue; }
+        j++;
+      }
+      operand = { text: parts.join("") }; nums = []; i = j + 1; continue;
+    }
+    if (ch === "/") { let j = i + 1; while (j < s.length && !/[\s<>()[\]{}/%]/.test(s[j])) j++; operand = null; nums = []; i = j; continue; }
+    if (/[A-Za-z'"*]/.test(ch)) {
+      let j = i;
+      while (j < s.length && /[A-Za-z0-9'"*]/.test(s[j])) j++;
+      const op = s.slice(i, j); i = j;
+      if (op === "Tf") { if (nums.length) fontSize = nums[nums.length - 1] || fontSize; }
+      else if (op === "TL") { if (nums.length) leading = nums[nums.length - 1] || 0; }
+      else if (op === "BT") { if (line) newline(); Tm = [1, 0, 0, 1, 0, 0]; Tlm = Tm.slice(); }
+      else if (op === "ET") { if (line) newline(); }
+      else if (op === "Tm") { if (line) newline(); if (nums.length >= 6) { Tm = nums.slice(-6); Tlm = Tm.slice(); } }
+      else if (op === "Td" || op === "TD") {
+        if (nums.length >= 2) {
+          const ty = nums[nums.length - 1], tx = nums[nums.length - 2];
+          if (ty !== 0) newline();
+          moveLine(tx, ty);
+        }
+      }
+      else if (op === "T*") { newline(); moveLine(0, -leading); }
+      else if (op === "cm") { if (nums.length >= 6) CTM = matMul(nums.slice(-6), CTM); }
+      else if (op === "q") ctmStack.push(CTM.slice());
+      else if (op === "Q") { if (ctmStack.length) CTM = ctmStack.pop(); }
+      else if ((op === "Tj" || op === "TJ") && operand) showText(operand.text);
+      else if ((op === "'" || op === '"') && operand) { newline(); showText(operand.text); }
+      operand = null; nums = []; continue;
+    }
+    if (ch === "-" || /[0-9]/.test(ch)) {
+      const m = /^-?\d*\.?\d+/.exec(s.slice(i));
+      if (m && m[0] && m[0] !== "-") { nums.push(parseFloat(m[0])); i += m[0].length; continue; }
+    }
+    i++;
+  }
+  if (line) newline();
+  return out;
+}
+function parsePdfContentText(s, cmap) {
+  return parsePdfContentLines(s, cmap).map(l => l.text).join("\n").replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+}
+async function extractPdfText(buf) {
+  const all = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  const latin = latin1Decode(all);
+  const segs = [];
+  const re = /stream\r?\n/g; let m;
+  while ((m = re.exec(latin)) !== null) {
+    const start = m.index + m[0].length;
+    const end = latin.indexOf("endstream", start);
+    if (end < 0) break;
+    let rawEnd = end;
+    while (rawEnd > start && (latin[rawEnd - 1] === "\n" || latin[rawEnd - 1] === "\r")) rawEnd--;
+    const comp = all.slice(start, rawEnd);
+    const dictText = latin.slice(Math.max(0, start - 2000), start);
+    const dictTail = dictText.slice(dictText.lastIndexOf("<<"));
+    let data = null;
+    if (/\/FlateDecode/.test(dictTail) || !/\/Filter/.test(dictTail)) {
+      data = await inflateBytes(comp, "deflate");
+      if (!data) data = await inflateBytes(comp, "deflate-raw");
+    }
+    if (!data) data = comp;
+    segs.push(latin1Decode(data));
+    re.lastIndex = end + 9;
+  }
+  const cmap = new Map();
+  segs.forEach(s => { if (s.includes("beginbfchar") || s.includes("beginbfrange")) parseToUnicodeCMap(s, cmap); });
+  const mb = latin.match(/\/MediaBox\s*\[\s*([\d.]+)\s+[\d.]+\s+([\d.]+)\s+[\d.]+\s*\]/);
+  const pageWidth = mb ? parseFloat(mb[2]) - parseFloat(mb[1]) : 0;
+  return segs
+    .filter(s => s.includes("BT") && (s.includes("Tj") || s.includes("TJ")))
+    .map(s => orderPdfLines(parsePdfContentLines(s, cmap), pageWidth).join("\n").replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim())
+    .filter(t => t)
+    .join("\n\n");
+}
+function crc32(bytes) {
+  let tab = crc32.table;
+  if (!tab) {
+    tab = [];
+    for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; tab[n] = c >>> 0; }
+    crc32.table = tab;
+  }
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) crc = tab[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+// 圧縮なし（stored）ZIPを作る
+function zipStore(entries) {
+  const encT = new TextEncoder();
+  const chunks = [], central = [];
+  let offset = 0;
+  for (const e of entries) {
+    const nameBytes = encT.encode(e.name), data = e.data, crc = crc32(data);
+    const local = new Uint8Array(30), lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+    lv.setUint16(10, 0, true); lv.setUint16(12, 0, true); lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    chunks.push(local, nameBytes, data);
+    const cen = new Uint8Array(46), cv = new DataView(cen.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, 0, true); cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true); cv.setUint32(42, offset, true);
+    central.push(cen, nameBytes);
+    offset += 30 + nameBytes.length + data.length;
+  }
+  const cdSize = central.reduce((n, c) => n + c.length, 0);
+  const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  const all = [...chunks, ...central, eocd];
+  const out = new Uint8Array(all.reduce((n, c) => n + c.length, 0));
+  let p = 0;
+  for (const c of all) { out.set(c, p); p += c.length; }
+  return out;
+}
+function buildEpubBytes(text, title) {
+  const encT = new TextEncoder();
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const titleText = title || "Untitled";
+  const body = text.split(/\n{2,}/).map(p => p.trim()).filter(Boolean)
+    .map(p => "<p>" + esc(p).replace(/\n/g, "<br/>") + "</p>").join("\n");
+  const chap = `<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>${esc(titleText)}</title></head><body><h1>${esc(titleText)}</h1>\n${body}\n</body></html>`;
+  const opf = `<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="BookID" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="BookID">urn:pixel-reader:${crc32(encT.encode(text)).toString(16)}</dc:identifier><dc:title>${esc(titleText)}</dc:title><dc:language>ja</dc:language></metadata><manifest><item id="chap" href="chap.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="chap"/></spine></package>`;
+  const container = `<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`;
+  return zipStore([
+    { name: "mimetype", data: encT.encode("application/epub+zip") },
+    { name: "META-INF/container.xml", data: encT.encode(container) },
+    { name: "OEBPS/content.opf", data: encT.encode(opf) },
+    { name: "OEBPS/chap.xhtml", data: encT.encode(chap) }
+  ]);
+}
+function mdToHtml(md) {
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const inline = s => esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const out = []; let inCode = false, codeBuf = [];
+  for (const line of md.split(/\r\n|\r|\n/)) {
+    if (/^```/.test(line)) {
+      if (inCode) { out.push("<pre>" + esc(codeBuf.join("\n")) + "</pre>"); codeBuf = []; inCode = false; }
+      else inCode = true;
+      continue;
+    }
+    if (inCode) { codeBuf.push(line); continue; }
+    const h = line.match(/^(#{1,6})\s+(.*)/);
+    if (h) { out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); continue; }
+    const li = line.match(/^\s*[-*+]\s+(.*)/);
+    if (li) { out.push(`<div>・${inline(li[1])}</div>`); continue; }
+    if (!line.trim()) continue;
+    out.push(`<p>${inline(line)}</p>`);
+  }
+  if (inCode) out.push("<pre>" + esc(codeBuf.join("\n")) + "</pre>");
+  return out.join("\n");
+}
+
+// ---------- 論文用ヘルパー ----------
+function pdfMetadata(buf) {
+  const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  const s = latin1Decode(bytes);
+  const getStr = key => {
+    const m = new RegExp("/" + key + "\\s*(\\(|<)").exec(s);
+    if (!m) return "";
+    const pos = m.index + m[0].length - 1;
+    if (s[pos] === "(") { const r = parsePdfLiteral(s, pos); return decodePdfBytes(r[0], new Map()).trim(); }
+    let hex = "", j = pos + 1;
+    while (j < s.length && s[j] !== ">") { if (!/\s/.test(s[j])) hex += s[j]; j++; }
+    if (hex.length % 2) hex += "0";
+    const b = [];
+    for (let k = 0; k < hex.length; k += 2) b.push(parseInt(hex.slice(k, k + 2), 16) || 0);
+    return decodePdfBytes(b, new Map()).trim();
+  };
+  const pagesMatch = s.match(/\/Type\s*\/Pages[\s\S]{0,300}?\/Count\s+(\d+)/);
+  const pages = pagesMatch ? parseInt(pagesMatch[1], 10) : (s.match(/\/Type\s*\/Page(?!s)/g) || []).length;
+  return { title: getStr("Title"), author: getStr("Author"), pages };
+}
+function texToText(tex) {
+  let t = tex
+    .replace(/\\documentclass(\[[^\]]*\])?\{[^}]*\}/g, "")
+    .replace(/\\usepackage(\[[^\]]*\])?\{[^}]*\}/g, "")
+    .replace(/\\includegraphics(\[[^\]]*\])?\{[^}]*\}/g, "")
+    .replace(/\\(input|include)\{[^}]*\}/g, "")
+    .replace(/(?<!\\)%.*$/gm, "")
+    .replace(/\\begin\{abstract\}/gi, "\nAbstract\n")
+    .replace(/\\end\{abstract\}/gi, "\n")
+    .replace(/\\begin\{[^}]*\}|\\end\{[^}]*\}/g, "\n");
+  for (let k = 0; k < 5; k++) {
+    const nt = t.replace(/\\[a-zA-Z]+\*?(?:\[[^\]]*\])?\{([^{}]*)\}/g, "$1");
+    if (nt === t) break;
+    t = nt;
+  }
+  t = t.replace(/\\[a-zA-Z]+\*?/g, "").replace(/\\(.)/g, "$1").replace(/[{}$~^]/g, " ").replace(/\\\\/g, "\n");
+  return t.split("\n").map(l => l.replace(/[ \t]+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function extractAbstract(text) {
+  const m = /\bAbstract\b[:：]?|要旨[:：]?|概要[:：]?/.exec(text);
+  if (!m) return "";
+  const start = m.index + m[0].length;
+  const rest = text.slice(start, start + 4000);
+  const endM = rest.search(/\b(Keywords?|Index Terms)\b|キーワード|(?:^|\n)\s*\d*\.?\s*(Introduction|Intro|Methods?|Results?|Discussion|Conclusion|References|はじめに|序論|方法|結果|考察|結論|参考文献)\b/);
+  return (endM > 2 ? rest.slice(0, endM) : rest.slice(0, 1200)).trim();
+}
 /*PURE_END*/
 
 // ---------- DOM部 ----------
 const $ = id => document.getElementById(id);
 const decoder = new TextDecoder("utf-8", { fatal: false });
-const state = { image: null, plainText: "", lastEncode: { rgb: "", json: "", hex: "", pixels: [] } };
+const state = { image: null, plainText: "", lastEncode: { rgb: "", json: "", hex: "" }, lastCodeFormats: null, book: null, bookBytes: null, paper: null, paperBytes: null, batch: [] };
 
 function copyText(t) {
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
@@ -537,19 +1185,24 @@ function controlGlyph(seg) {
 
 const CODE_PREVIEW_CAP = 200000;
 function renderCodePanel(bytes) {
-  const formats = bytesToCodeFormats(bytes);
+  const pixelCount = Math.ceil(bytes.length / 3);
+  const tooLarge = pixelCount > CODE_PREVIEW_CAP;
+  const { pixels, paddedBytes } = tooLarge ? { pixels: [], paddedBytes: bytes } : bytesToPixels(bytes);
+  const formats = tooLarge ? null : bytesToCodeFormats(bytes, pixels, paddedBytes);
   state.lastCodeFormats = formats;
-  $("codeOutRgb").textContent = formats.rgb;
-  $("codeOutJson").textContent = formats.json;
-  $("codeOutHex").textContent = formats.hex;
-  $("codeOutNumbers").textContent = formats.numbers;
+  const skipMsg = "（画素数が多すぎるため省略しています）";
+  $("codeOutRgb").textContent = formats ? formats.rgb : skipMsg;
+  $("codeOutJson").textContent = formats ? formats.json : skipMsg;
+  $("codeOutHex").textContent = formats ? formats.hex : skipMsg;
+  $("codeOutNumbers").textContent = formats ? formats.numbers : skipMsg;
   $("codeDecodedText").textContent = state.plainText || "（テキストはまだありません）";
-  const { pixels } = bytesToPixels(bytes);
   const canvas = $("codePixelPreview");
-  if (!pixels.length || pixels.length > CODE_PREVIEW_CAP) {
+  if (!pixels.length || tooLarge) {
     canvas.width = 1; canvas.height = 1;
     canvas.getContext("2d").clearRect(0, 0, 1, 1);
-    $("codeInfo").textContent = pixels.length ? `画素数が多すぎるためプレビューを省略しています（${pixels.length}画素）` : "コード表記を貼り付けると、RGB画素としてここに表示されます。";
+    state.lastCodeImage = null;
+    $("codeDownloadPng").disabled = true; $("codeDownloadSvg").disabled = true;
+    $("codeInfo").textContent = pixels.length || tooLarge ? `画素数が多すぎるためプレビューを省略しています（${pixelCount}画素）` : "コード表記を貼り付けると、RGB画素としてここに表示されます。";
     return;
   }
   const { cols, rows } = pixelGridDims(pixels.length, parseInt($("codeCols").value, 10) || 0);
@@ -558,6 +1211,10 @@ function renderCodePanel(bytes) {
   const data = ctx.createImageData(cols, rows);
   pixels.forEach((p, i) => { data.data[i * 4] = p[0]; data.data[i * 4 + 1] = p[1]; data.data[i * 4 + 2] = p[2]; data.data[i * 4 + 3] = 255; });
   ctx.putImageData(data, 0, 0);
+  const cells = new Array(cols * rows).fill(null);
+  pixels.forEach((p, i) => { cells[i] = p; });
+  state.lastCodeImage = { width: cols, height: rows, mask: new Array(cols * rows).fill(true), cells };
+  $("codeDownloadPng").disabled = false; $("codeDownloadSvg").disabled = false;
   $("codeInfo").textContent = `${pixels.length}画素を ${cols}×${rows} のグリッドで表示（末尾0x00パディング ${trailingZeroCount(bytes)} バイトを含む）`;
 }
 
@@ -583,10 +1240,21 @@ function update() {
   const effective = trim ? bytes.slice(0, bytes.length - trail) : bytes;
   const plain = decoder.decode(effective);           // 仕様どおり一括デコード
   state.plainText = plain;
-  const segs = scanUTF8(effective);
-  const invalidSegs = segs.filter(s => !s.valid);
-  const controlSegs = segs.filter(s => s.valid && isControlCp(s.cp));
-  if (invalidSegs.length) warnings.push(`不正なUTF-8バイト列が ${invalidSegs.length} 箇所あります（赤色の � で表示）。元データのRGB値が壊れている可能性があります`);
+  const huge = effective.length > 2000000;
+  const segs = huge ? [] : scanUTF8(effective);
+  let invalidCount, controlCount;
+  if (huge) {
+    invalidCount = 0; controlCount = 0;
+    for (let i = 0; i < plain.length; i++) {
+      const c = plain.charCodeAt(i);
+      if (c === 0xfffd) invalidCount++;
+      else if ((c < 32 && c !== 9 && c !== 10 && c !== 13) || c === 127) controlCount++;
+    }
+  } else {
+    invalidCount = segs.filter(s => !s.valid).length;
+    controlCount = segs.filter(s => s.valid && isControlCp(s.cp)).length;
+  }
+  if (invalidCount) warnings.push(`不正なUTF-8バイト列が ${invalidCount} 箇所あります（赤色の � で表示）。元データのRGB値が壊れている可能性があります`);
 
   // 警告（画像変換カードとテキスト入力カードの両方に表示）
   document.querySelectorAll(".warningsBox").forEach(wBox => {
@@ -606,14 +1274,15 @@ function update() {
   $("statBytes").textContent = String(bytes.length);
   $("statEffective").textContent = String(effective.length);
   $("statPadding").textContent = trail === 0 ? "0" : (trim ? `除去 ${trail}` : `残存 ${trail}（trim OFF）`);
-  $("statChars").textContent = String([...plain].length);
+  $("statChars").textContent = String(countCodePoints(plain));
   const invEl = $("statInvalid");
-  invEl.textContent = invalidSegs.length || controlSegs.length ? `${invalidSegs.length} 箇所 / 制御 ${controlSegs.length}` : "なし";
-  invEl.style.color = invalidSegs.length ? "var(--bad)" : (controlSegs.length ? "var(--warn)" : "inherit");
+  invEl.textContent = invalidCount || controlCount ? `${invalidCount} 箇所 / 制御 ${controlCount}` : "なし";
+  invEl.style.color = invalidCount ? "var(--bad)" : (controlCount ? "var(--warn)" : "inherit");
 
   // デコード結果（ハイライト付き、textContentで安全に構築）
   const out = $("decodedText"); out.innerHTML = "";
   if (!effective.length) { const s = document.createElement("span"); s.className = "placeholder"; s.textContent = bytes.length ? "（バイト列はありますが、trim_padding により全て除去されました）" : "RGBデータを入力すると、ここにテキストがリアルタイム表示されます。"; out.appendChild(s); }
+  else if (huge || segs.length > 5000) { out.textContent = plain.slice(0, 3000) + "\n…（データが大きいため先頭のみ表示しています。コピー／ダウンロードで全文を取得できます）"; }
   else segs.forEach(seg => {
     const span = document.createElement("span");
     const hex = [...bytes.slice(seg.start, seg.end)].map(b => hex2(b)).join(" ");
@@ -627,6 +1296,7 @@ function update() {
 
   renderPixels(bytes, effective.length, segs);
   renderCodePanel(bytes);
+  renderBatchList();
 }
 
 const PIXEL_CAP = 800;
@@ -636,7 +1306,11 @@ function renderPixels(bytes, effectiveLen, segs) {
   $("pixelEmpty").style.display = total ? "none" : "block";
   const show = Math.min(total, PIXEL_CAP);
   $("pixelNote").textContent = total > PIXEL_CAP ? `画素数が多いため、先頭 ${PIXEL_CAP} 画素のみ表示しています（全 ${total} 画素をデコード済み）。` : (total ? `全 ${total} 画素を表示中。` : "");
-  const segAt = idx => segs.find(s => idx >= s.start && idx < s.end);
+  const segLimit = Math.min(effectiveLen, show * 3);
+  const segByByte = new Int32Array(segLimit).fill(-1);
+  segs.forEach((s, si) => { for (let k = s.start; k < s.end && k < segLimit; k++) segByByte[k] = si; });
+  const segAt = idx => segByByte[idx] >= 0 ? segs[segByByte[idx]] : null;
+  const frag = document.createDocumentFragment();
   for (let p = 0; p < show; p++) {
     const i = p * 3, r = bytes[i], g = bytes[i + 1], b = bytes[i + 2];
     const card = document.createElement("div"); card.className = "pix" + (i >= effectiveLen ? " pad" : "");
@@ -651,49 +1325,148 @@ function renderPixels(bytes, effectiveLen, segs) {
     }
     if (i >= effectiveLen) lab.textContent = "パディング 0x00";
     else {
-      const over = segs.filter(s => s.start < i + 3 && s.end > i);
+      const over = [];
+      for (let k = i; k < i + 3 && k < effectiveLen; k++) { const si = segByByte[k]; if (si >= 0 && !over.includes(segs[si])) over.push(segs[si]); }
       if (over.some(s => !s.valid)) lab.textContent = "⚠ 不正バイト含む";
       else if (over.some(s => s.start < i || s.end > i + 3)) lab.textContent = "画素を跨ぐ文字";
       else if (over.length) lab.textContent = classifyChar(over[0]);
     }
     card.title = titleLines.join("\n");
     card.append(sw, rgb, hx, lab);
-    grid.appendChild(card);
+    frag.appendChild(card);
   }
+  grid.appendChild(frag);
 }
 
 // ---------- 画像入力 ----------
-function loadImageFile(file) {
-  if (!file || !file.type.startsWith("image/")) return;
-  const url = URL.createObjectURL(file);
-  const img = new Image();
-  img.onload = () => {
-    const w = img.naturalWidth, h = img.naturalHeight;
-    const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0);
-    const data = ctx.getImageData(0, 0, w, h).data;
-    const built = buildImageBytes(data, w * h);
-    state.image = { bytesAll: built.all, bytesOpaque: built.opaque, opaqueCount: built.opaqueCount, total: w * h, w, h, name: file.name, type: file.type };
-    const prev = $("imagePreview"); prev.src = url; prev.style.display = "block";
-    $("imageInfo").textContent = `${file.name}（${w}×${h} = ${w * h}画素）`;
-    $("imageActions").style.display = "flex";
-    update();
-  };
-  img.src = url;
+function wireDropZone(el, onFile, onFiles, inputId) {
+  ["dragenter", "dragover"].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.remove("drag"); }));
+  el.addEventListener("drop", e => {
+    const files = e.dataTransfer.files;
+    if (onFiles && files && files.length > 1) onFiles(files);
+    else onFile(files && files[0]);
+  });
+  el.addEventListener("click", e => {
+    if (e.target.closest("button")) return;
+    if (inputId === "bookFileInput" && state.book) return;
+    if (inputId === "paperFileInput" && state.paper) return;
+    const inp = inputId ? $(inputId) : el.querySelector('input[type="file"]');
+    if (inp) inp.click();
+  });
+}
+function wireFilePicker(btnId, inputId, loader, multiLoader) {
+  $(btnId).addEventListener("click", () => $(inputId).click());
+  $(inputId).addEventListener("change", e => {
+    const selected = [...(e.target.files || [])];
+    e.target.value = "";
+    if (multiLoader && selected.length > 1) multiLoader(selected);
+    else loader(selected[0]);
+  });
+}
+// クリップボードから画像を貼り付け（テキスト欄への貼り付けは対象外）
+document.addEventListener("paste", e => {
+  const t = e.target;
+  if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" || t.isContentEditable)) return;
+  const items = e.clipboardData && e.clipboardData.items ? [...e.clipboardData.items] : [];
+  const item = items.find(i => i.type.startsWith("image/"));
+  const f = item ? item.getAsFile() : (e.clipboardData && e.clipboardData.files && e.clipboardData.files[0]);
+  if (f) loadImageFile(f);
+});
+function decodeImageFile(file) {
+  return new Promise(resolve => {
+    if (!file || !file.type.startsWith("image/")) { resolve(null); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth, h = img.naturalHeight;
+        const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0);
+        const data = ctx.getImageData(0, 0, w, h).data;
+        const built = buildImageBytes(data, w * h);
+        resolve({ image: { bytesAll: built.all, bytesOpaque: built.opaque, opaqueCount: built.opaqueCount, total: w * h, w, h, name: file.name, type: file.type }, url });
+      } catch (e) { resolve(null); }
+    };
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+function showImagePreview(imageState, url) {
+  const prev = $("imagePreview"); prev.src = url; prev.style.display = "block";
+  $("imageInfo").textContent = `${imageState.name}（${imageState.w}×${imageState.h} = ${imageState.total}画素）`;
+  $("imageActions").style.display = "flex";
+}
+async function loadImageFile(file) {
+  const r = await decodeImageFile(file);
+  if (!r) { if (file) $("imageInfo").textContent = file.name + " を読み込めませんでした（破損した画像の可能性があります）。"; return; }
+  state.image = r.image;
+  showImagePreview(r.image, r.url);
+  update();
+}
+function batchEntryText(entry) {
+  const img = entry.image;
+  let bytes = $("skipTransparent").checked && img.opaqueCount > 0 ? img.bytesOpaque : img.bytesAll;
+  if ($("trimPadding").checked) bytes = bytes.slice(0, bytes.length - trailingZeroCount(bytes));
+  return decoder.decode(bytes);
+}
+function renderBatchList() {
+  const box = $("batchList");
+  const entries = state.batch || [];
+  const sig = entries.map(en => en.name).join("|") + "|" + $("skipTransparent").checked + "|" + $("trimPadding").checked;
+  if (renderBatchList._sig === sig) return;
+  renderBatchList._sig = sig;
+  box.innerHTML = ""; box.style.display = entries.length ? "block" : "none";
+  if (!entries.length) return;
+  const title = document.createElement("p");
+  title.className = "note";
+  title.textContent = `まとめて読み込んだ画像 ${entries.length} 件（「表示」で上部の変換結果に切り替わります）`;
+  box.appendChild(title);
+  entries.forEach(entry => {
+    const text = batchEntryText(entry);
+    const row = document.createElement("div"); row.className = "row";
+    const label = document.createElement("span");
+    label.textContent = `${entry.name}（${countCodePoints(text)}文字）`;
+    const viewBtn = document.createElement("button"); viewBtn.type = "button"; viewBtn.textContent = "表示";
+    viewBtn.addEventListener("click", () => {
+      state.image = entry.image;
+      showImagePreview(entry.image, entry.url);
+      update();
+    });
+    const copyBtn = document.createElement("button"); copyBtn.type = "button"; copyBtn.textContent = "コピー";
+    copyBtn.addEventListener("click", () => copyText(text).then(() => flashButton(copyBtn, "コピーしました！")));
+    const dlBtn = document.createElement("button"); dlBtn.type = "button"; dlBtn.textContent = "テキストをダウンロード";
+    dlBtn.addEventListener("click", () => downloadBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), entry.name.replace(/\.[^.]+$/, "") + ".txt"));
+    row.append(label, viewBtn, copyBtn, dlBtn);
+    box.appendChild(row);
+  });
+}
+async function loadImageFiles(files) {
+  const imgs = [...files].filter(f => f.type.startsWith("image/"));
+  if (imgs.length === 1) { await loadImageFile(imgs[0]); return; }
+  const entries = [];
+  for (const f of imgs) {
+    const r = await decodeImageFile(f);
+    if (r) entries.push({ name: f.name, image: r.image, url: r.url });
+  }
+  state.batch = entries;
+  if (!entries.length) $("imageInfo").textContent = "読み込める画像がありませんでした（破損した画像の可能性があります）。";
+  if (entries.length) {
+    state.image = entries[0].image;
+    showImagePreview(entries[0].image, entries[0].url);
+  }
+  update();
 }
 function clearImage() {
   state.image = null;
+  state.batch = [];
   $("imagePreview").style.display = "none"; $("imagePreview").removeAttribute("src");
   $("imageInfo").textContent = ""; $("imageActions").style.display = "none"; $("fileInput").value = "";
 }
-$("fileButton").addEventListener("click", () => $("fileInput").click());
-$("fileInput").addEventListener("change", e => loadImageFile(e.target.files[0]));
+wireFilePicker("fileButton", "fileInput", loadImageFile, loadImageFiles);
 $("clearImage").addEventListener("click", () => { clearImage(); update(); });
-const dz = $("dropZone");
-["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
-["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
-dz.addEventListener("drop", e => loadImageFile(e.dataTransfer.files && e.dataTransfer.files[0]));
+wireDropZone($("dropZone"), loadImageFile, loadImageFiles);
 
 // ---------- 入力イベント ----------
 $("inputText").addEventListener("input", () => { if (state.image) clearImage(); update(); });
@@ -702,7 +1475,10 @@ $("trimPadding").addEventListener("change", update);
 $("skipTransparent").addEventListener("change", update);
 $("codeCols").addEventListener("input", update);
 document.querySelectorAll("[data-copy-code]").forEach(btn => btn.addEventListener("click", () => copyText((state.lastCodeFormats || {})[btn.dataset.copyCode] || "").then(() => flashButton(btn, "コピーしました！"))));
+$("codeDownloadPng").addEventListener("click", () => { if (state.lastCodeImage) $("codePixelPreview").toBlob(b => downloadBlob(b, "code-rgb.png"), "image/png"); });
+$("codeDownloadSvg").addEventListener("click", () => { if (state.lastCodeImage) downloadBlob(new Blob([buildSvgString(state.lastCodeImage, false)], { type: "image/svg+xml" }), "code-rgb.svg"); });
 $("copyDecoded").addEventListener("click", e => { copyText(state.plainText).then(() => flashButton(e.currentTarget, "コピーしました！")); });
+$("downloadDecoded").addEventListener("click", () => { if (state.plainText) downloadBlob(new Blob([state.plainText], { type: "text/plain;charset=utf-8" }), "decoded.txt"); });
 
 // ---------- プリセット ----------
 const enc = new TextEncoder();
@@ -722,16 +1498,24 @@ document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("
 // ---------- エンコーダ（文章→画像） ----------
 function updateEncoder() {
   const bytes = enc.encode($("encodeText").value);
+  if (bytes.length > 3145728) {
+    state.lastEncode = { rgb: "", json: "", hex: "" };
+    state.lastShapeImage = null;
+    $("outRgb").textContent = $("outJson").textContent = $("outHex").textContent = "（データが大きすぎるため省略しています）";
+    $("encodeInfo").textContent = "テキストが大きすぎるため、RGB形式・画像の生成を省略しています（3MB超）。";
+    $("downloadPng").disabled = true; $("downloadSvg").disabled = true;
+    return;
+  }
   const { pixels, padCount } = bytesToPixels(bytes);
   const rgb = pixels.map(p => `rgb(${p[0]}, ${p[1]}, ${p[2]})`).join(" ");
   const json = JSON.stringify(pixels);
   const hex = pixels.map(p => "#" + p.map(hex2).join("")).join(" ");
-  state.lastEncode = { rgb, json, hex, pixels };
+  state.lastEncode = { rgb, json, hex };
   $("outRgb").textContent = rgb; $("outJson").textContent = json; $("outHex").textContent = hex;
 
   const shape = $("encodeShape").value;
   const rectWidth = parseInt($("encodeWidth").value, 10) || 0;
-  const img = buildShapeImage(bytes, shape, rectWidth);
+  const img = buildShapeImage(bytes, shape, rectWidth, pixels);
   state.lastShapeImage = img && !img.error ? img : null;
   const canvas = $("encodePreview");
   if (!img || img.error) {
@@ -776,6 +1560,267 @@ $("downloadSvg").addEventListener("click", () => {
   const svg = buildSvgString(state.lastShapeImage, $("encodeFaintBg").checked);
   downloadBlob(new Blob([svg], { type: "image/svg+xml" }), "pixel-text.svg");
 });
+
+// ---------- 読書ビューワ（本 → RGB変換） ----------
+async function extractTextFromFile(file) {
+  const buf = await file.arrayBuffer();
+  const head = new Uint8Array(buf.slice(0, 4));
+  const isPdf = head[0] === 0x25 && head[1] === 0x50 && head[2] === 0x44 && head[3] === 0x46; // %PDF
+  const isZip = head[0] === 0x50 && head[1] === 0x4b; // PK（EPUB等）
+  if (isPdf) return { text: await extractPdfText(buf), meta: pdfMetadata(new Uint8Array(buf)) };
+  if (isZip) return { text: await extractEpubText(buf), meta: {} };
+  return { text: decodeBookBuffer(buf), meta: {} };
+}
+const viewerSearchRenderers = {};
+function restoreViewerText(prefix, d) {
+  const viewer = $(prefix + "Viewer");
+  if (prefix === "book" && /\.(md|markdown)$/i.test(d.name || "")) viewer.innerHTML = mdToHtml(d.text);
+  else viewer.textContent = d.text;
+}
+function wireViewerSearch(prefix, getData) {
+  const input = $(prefix + "Search"), viewer = $(prefix + "Viewer"), countEl = $(prefix + "SearchCount");
+  let current = -1;
+  const render = () => {
+    const d = getData();
+    if (!d.text) { countEl.textContent = ""; return; }
+    const q = input.value;
+    if (!q) { restoreViewerText(prefix, d); countEl.textContent = ""; current = -1; return; }
+    const matches = findMatches(d.text, q);
+    if (current >= matches.length) current = matches.length - 1;
+    if (current < 0 && matches.length) current = 0;
+    viewer.innerHTML = "";
+    let hitIdx = -1;
+    for (const part of splitHighlight(d.text, q)) {
+      if (part.hit) {
+        hitIdx++;
+        const mark = document.createElement("mark");
+        if (hitIdx === current) mark.className = "current";
+        mark.textContent = part.text;
+        viewer.appendChild(mark);
+      } else viewer.appendChild(document.createTextNode(part.text));
+    }
+    countEl.textContent = matches.length ? `${matches.length}件中 ${current + 1}` : "0件";
+    const cur = viewer.querySelector("mark.current");
+    if (cur) viewer.scrollTo({ top: cur.offsetTop - viewer.clientHeight / 2, behavior: "smooth" });
+  };
+  const step = dir => {
+    const d = getData();
+    if (!d.text || !input.value) return;
+    const matches = findMatches(d.text, input.value);
+    if (!matches.length) return;
+    current = current < 0 ? (dir > 0 ? 0 : matches.length - 1) : (current + dir + matches.length) % matches.length;
+    render();
+  };
+  input.addEventListener("input", () => { current = -1; render(); });
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); step(1); } });
+  $(prefix + "SearchNext").addEventListener("click", () => step(1));
+  $(prefix + "SearchPrev").addEventListener("click", () => step(-1));
+  viewerSearchRenderers[prefix] = render;
+}
+const POS_KEY_PREFIX = "pixelReader:pos:";
+function saveReadingPos(prefix, name) {
+  try {
+    const viewer = $(prefix + "Viewer");
+    const vertical = viewer.classList.contains("vertical");
+    const max = vertical ? viewer.scrollWidth - viewer.clientWidth : viewer.scrollHeight - viewer.clientHeight;
+    const pos = vertical ? viewer.scrollLeft : viewer.scrollTop;
+    localStorage.setItem(POS_KEY_PREFIX + name, JSON.stringify({ ratio: max > 0 ? pos / max : 0 }));
+  } catch (e) { /* 保存できない環境では無視 */ }
+}
+function restoreReadingPos(prefix, name) {
+  try {
+    const raw = localStorage.getItem(POS_KEY_PREFIX + name);
+    if (!raw) return;
+    const ratio = JSON.parse(raw).ratio;
+    if (!(ratio > 0)) return;
+    const viewer = $(prefix + "Viewer");
+    requestAnimationFrame(() => {
+      const vertical = viewer.classList.contains("vertical");
+      const max = vertical ? viewer.scrollWidth - viewer.clientWidth : viewer.scrollHeight - viewer.clientHeight;
+      if (vertical) viewer.scrollLeft = max * ratio; else viewer.scrollTop = max * ratio;
+    });
+  } catch (e) { /* 無視 */ }
+}
+function wireReadingProgress(prefix, getName) {
+  const viewer = $(prefix + "Viewer"), el = $(prefix + "Progress");
+  let timer = null;
+  viewer.addEventListener("scroll", () => {
+    const vertical = viewer.classList.contains("vertical");
+    const max = vertical ? viewer.scrollWidth - viewer.clientWidth : viewer.scrollHeight - viewer.clientHeight;
+    const pos = vertical ? viewer.scrollLeft : viewer.scrollTop;
+    el.textContent = max > 0 ? `進捗 ${Math.round(pos / max * 100)}%` : "";
+    const name = getName && getName();
+    if (name) { clearTimeout(timer); timer = setTimeout(() => saveReadingPos(prefix, name), 300); }
+  });
+}
+const readerTtsStops = {};
+function wireReaderExtras(prefix, getData) {
+  let ttsToken = 0;
+  const stopTts = () => {
+    ttsToken++;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    $(prefix + "Tts").textContent = "読み上げ";
+  };
+  readerTtsStops[prefix] = stopTts;
+  $(prefix + "ToEpub").addEventListener("click", () => {
+    const d = getData();
+    if (!d.text) return;
+    const base = (d.name || "book").replace(/\.[^.]+$/, "");
+    const title = prefix === "paper" && $("paperTitle").textContent ? $("paperTitle").textContent : base;
+    downloadBlob(new Blob([buildEpubBytes(d.text, title)], { type: "application/epub+zip" }), base + ".epub");
+  });
+  $(prefix + "Tts").addEventListener("click", () => {
+    if (!("speechSynthesis" in window)) { $(prefix + "Info").textContent = "このブラウザは音声読み上げに対応していません。"; return; }
+    if (speechSynthesis.speaking || speechSynthesis.pending) { stopTts(); return; }
+    const d = getData();
+    if (!d.text) return;
+    const chunks = d.text.split(/\n{2,}|(?<=。)/).map(s => s.trim()).filter(Boolean);
+    if (!chunks.length) return;
+    const token = ++ttsToken;
+    let idx = 0;
+    const btn = $(prefix + "Tts");
+    btn.textContent = "停止";
+    const speakNext = () => {
+      if (token !== ttsToken) return;
+      if (idx >= chunks.length) { btn.textContent = "読み上げ"; return; }
+      const u = new SpeechSynthesisUtterance(chunks[idx++]);
+      u.lang = "ja-JP";
+      u.rate = parseFloat($(prefix + "TtsRate").value || "1");
+      u.onend = speakNext;
+      u.onerror = speakNext;
+      speechSynthesis.speak(u);
+    };
+    speakNext();
+  });
+  $(prefix + "Fullscreen").addEventListener("click", () => {
+    const viewer = $(prefix + "Viewer");
+    if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); return; }
+    if (viewer.requestFullscreen) viewer.requestFullscreen().catch(() => {});
+  });
+  $(prefix + "FontFamily").addEventListener("change", e => {
+    const viewer = $(prefix + "Viewer");
+    viewer.classList.remove("font-sans", "font-mono");
+    if (e.target.value !== "serif") viewer.classList.add("font-" + e.target.value);
+  });
+}
+function setRgbButtonsEnabled(prefix, enabled) {
+  ["ToRgbDownload", "ToEncoder", "ToCodeInput", "ToEpub", "Tts"].forEach(suffix => { $(prefix + suffix).disabled = !enabled; });
+}
+function showTextLoadError(prefix, fileName, message) {
+  $(prefix + "Viewer").textContent = "読み込めませんでした（" + fileName + "）: " + message;
+  $(prefix + "Info").textContent = fileName + " の読み込みに失敗しました。対応ブラウザ（Chrome / Edge / Firefox 等）でお試しください。";
+  setRgbButtonsEnabled(prefix, false);
+}
+function wireRgbButtons(prefix, getData) {
+  $(prefix + "ToRgbDownload").addEventListener("click", () => {
+    const d = getData(); if (!d.bytes) return;
+    if (d.bytes.length > 3145728) { $(prefix + "Info").textContent = "データが大きすぎるためRGB表記の生成を省略しています（3MB超）。"; return; }
+    const base = (d.name || "book").replace(/\.[^.]+$/, "");
+    downloadBlob(new Blob([bytesToCodeFormats(d.bytes).rgb], { type: "text/plain;charset=utf-8" }), base + ".rgb.txt");
+  });
+  $(prefix + "ToEncoder").addEventListener("click", () => {
+    const d = getData(); if (!d.text) return;
+    $("encodeText").value = d.text; updateEncoder(); $("encoderCard").scrollIntoView({ behavior: "smooth" });
+  });
+  $(prefix + "ToCodeInput").addEventListener("click", () => {
+    const d = getData(); if (!d.bytes) return;
+    clearImage(); $("inputText").value = bytesToCodeFormats(d.bytes).rgb; $("formatSelect").value = "auto"; update(); $("inputCard").scrollIntoView({ behavior: "smooth" });
+  });
+}
+async function loadBookFile(file) {
+  if (!file) return;
+  let text;
+  try {
+    text = (await extractTextFromFile(file)).text;
+  } catch (e) {
+    showTextLoadError("book", file.name, e && e.message || e);
+    return;
+  }
+  if (!text || !text.trim()) {
+    $("bookViewer").textContent = "テキストを抽出できませんでした。スキャン画像のみのPDFや、テキストを含まないEPUBの可能性があります。";
+    $("bookInfo").textContent = file.name + " からテキストを抽出できませんでした。";
+    state.book = null; state.bookBytes = null;
+    setRgbButtonsEnabled("book", false);
+    return;
+  }
+  state.book = { name: file.name, text };
+  state.bookBytes = enc.encode(text);
+  if (/\.(md|markdown)$/i.test(file.name)) $("bookViewer").innerHTML = mdToHtml(text);
+  else $("bookViewer").textContent = text;
+  const lines = text.split(/\r\n|\r|\n/).length;
+  $("bookInfo").textContent = `${file.name} / ${countCodePoints(text)}文字・${lines}行・UTF-8 ${state.bookBytes.length}バイト（RGB ${Math.ceil(state.bookBytes.length / 3)}画素）`;
+  setRgbButtonsEnabled("book", true);
+  if (viewerSearchRenderers.book) viewerSearchRenderers.book();
+  Object.values(readerTtsStops).forEach(f => f());
+  restoreReadingPos("book", file.name);
+}
+wireFilePicker("bookFileButton", "bookFileInput", loadBookFile);
+$("bookFontSize").addEventListener("change", e => $("bookViewer").style.fontSize = e.target.value + "px");
+$("bookVertical").addEventListener("change", e => $("bookViewer").classList.toggle("vertical", e.target.checked));
+wireDropZone($("bookDropZone"), loadBookFile, undefined, "bookFileInput");
+wireRgbButtons("book", () => ({ bytes: state.bookBytes, name: state.book ? state.book.name : "", text: state.book ? state.book.text : "" }));
+wireViewerSearch("book", () => ({ text: state.book ? state.book.text : "", name: state.book ? state.book.name : "" }));
+wireReadingProgress("book", () => state.book ? state.book.name : "");
+wireReaderExtras("book", () => ({ text: state.book ? state.book.text : "", name: state.book ? state.book.name : "" }));
+
+// ---------- 論文を読み込んでRGB化 ----------
+async function loadPaperFile(file) {
+  if (!file) return;
+  let raw, meta;
+  try {
+    const r = await extractTextFromFile(file);
+    raw = r.text; meta = r.meta || {};
+  } catch (e) {
+    showTextLoadError("paper", file.name, e && e.message || e);
+    return;
+  }
+  const isTex = /\.tex$/i.test(file.name);
+  let text = isTex ? texToText(raw) : raw;
+  if (!text || !text.trim()) {
+    $("paperViewer").textContent = "テキストを抽出できませんでした。スキャン画像のみのPDFや、テキストを含まないファイルの可能性があります。";
+    $("paperInfo").textContent = file.name + " からテキストを抽出できませんでした。";
+    $("paperAbstractBox").hidden = true;
+    state.paper = null; state.paperBytes = null;
+    setRgbButtonsEnabled("paper", false);
+    return;
+  }
+  let author = meta.author || "";
+  if (isTex) {
+    const am = raw.match(/\\author\{([^}]*)\}/);
+    if (am && !author) author = am[1];
+    const tm = raw.match(/\\title\{([^}]*)\}/);
+    if (tm && !meta.title) meta.title = tm[1];
+  }
+  const title = meta.title || (text.split("\n").map(l => l.trim()).find(l => l) || file.name).replace(/^#+\s*/, "");
+  $("paperTitle").textContent = title;
+  const abstract = extractAbstract(text);
+  $("paperAbstractBox").hidden = !abstract;
+  if (abstract) $("paperAbstract").textContent = abstract;
+  $("paperMeta").textContent = [author, meta.pages ? meta.pages + "ページ" : ""].filter(Boolean).join(" / ");
+  $("paperViewer").textContent = text;
+  state.paper = { name: file.name, text };
+  state.paperBytes = enc.encode(text);
+  const lines = text.split(/\r\n|\r|\n/).length;
+  $("paperInfo").textContent = `${file.name} / ${countCodePoints(text)}文字・${lines}行・UTF-8 ${state.paperBytes.length}バイト（RGB ${Math.ceil(state.paperBytes.length / 3)}画素）`;
+  setRgbButtonsEnabled("paper", true);
+  if (viewerSearchRenderers.paper) viewerSearchRenderers.paper();
+  Object.values(readerTtsStops).forEach(f => f());
+  restoreReadingPos("paper", file.name);
+}
+wireFilePicker("paperFileButton", "paperFileInput", loadPaperFile);
+wireDropZone($("paperDropZone"), loadPaperFile, undefined, "paperFileInput");
+wireRgbButtons("paper", () => ({ bytes: state.paperBytes, name: state.paper ? state.paper.name : "", text: state.paper ? state.paper.text : "" }));
+wireViewerSearch("paper", () => ({ text: state.paper ? state.paper.text : "", name: state.paper ? state.paper.name : "" }));
+wireReadingProgress("paper", () => state.paper ? state.paper.name : "");
+wireReaderExtras("paper", () => ({ text: state.paper ? state.paper.text : "", name: state.paper ? state.paper.name : "" }));
+
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("themeToggle").textContent = dark ? "☀️ ライト表示" : "🌙 ダーク表示";
+  try { localStorage.setItem("pixelReader:theme", dark ? "dark" : "light"); } catch (e) { /* 無視 */ }
+}
+applyTheme(document.documentElement.dataset.theme === "dark");
+$("themeToggle").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme !== "dark"));
 
 // 初期表示: 入力欄は空（貼り付け待ち）。サンプルはボタンで読み込めます
 updateEncoder();
