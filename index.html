@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGB文字コード・デコーダ | Pixel</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fffdf8; --ink:#1d2433; --muted:#6b7280; --line:#e3ded2;
+    --accent:#1d4ed8; --good:#15803d; --warn:#b45309; --bad:#b91c1c; --bad-bg:#fee2e2;
+    --warn-bg:#fef3c7; --radius:14px;
+    --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  .btnlink{display:inline-block;border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;text-decoration:none}
+  .btnlink:hover{border-color:var(--accent);color:var(--accent)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+  .bar{height:8px;background:linear-gradient(90deg,#ef4444 0 33%,#22c55e 33% 66%,#3b82f6 66% 100%)}
+  header{max-width:1180px;margin:0 auto;padding:28px 20px 8px}
+  h1{font-size:clamp(22px,3.5vw,34px);margin:0 0 6px;letter-spacing:.02em}
+  header p{color:var(--muted);margin:4px 0}
+  code,.mono{font-family:var(--mono)}
+  .formula{background:#111827;color:#e5e7eb;border-radius:10px;padding:10px 14px;font-family:var(--mono);font-size:13px;overflow-x:auto;white-space:nowrap}
+  main{max-width:1180px;margin:0 auto;padding:16px 20px 40px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 2px 10px rgba(29,36,51,.06)}
+  section.card.full{grid-column:1/-1}
+  h2{font-size:17px;margin:0 0 12px;border-bottom:2px solid var(--line);padding-bottom:8px}
+  h3{font-size:14px;margin:16px 0 6px}
+  label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
+  textarea,input[type="text"],select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;color:var(--ink)}
+  textarea{font-family:var(--mono);font-size:13px;resize:vertical}
+  select{width:auto}
+  button{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  button.primary:hover{background:var(--accent)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .row.wrap>*{margin:0}
+  .note{font-size:12.5px;color:var(--muted)}
+  .small{font-size:12px}
+  .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:#e0e7ff;color:#3730a3}
+  .badge.bad{background:var(--bad-bg);color:var(--bad)}
+  .badge.ok{background:#dcfce7;color:var(--good)}
+  .badge.warnb{background:var(--warn-bg);color:var(--warn)}
+  .warningsBox{display:none;background:var(--warn-bg);border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:13px}
+  .warningsBox ul{margin:4px 0;padding-left:18px}
+  .drop{border:2px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;color:var(--muted);margin:12px 0;background:#fff}
+  .drop.drag{border-color:var(--accent);background:#eff6ff;color:var(--accent)}
+  .drop img{max-width:100%;max-height:160px;border-radius:8px;border:1px solid var(--line)}
+  .checker{background:repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%) 0 0/16px 16px}
+  h4{margin:12px 0 2px;font-size:13px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  @media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .stat .k{font-size:11px;color:var(--muted)}
+  .stat .v{font-size:15px;font-weight:700;font-family:var(--mono)}
+  #decodedText{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;min-height:96px;white-space:pre-wrap;word-break:break-all;font-size:16px}
+  #decodedText .placeholder{color:var(--muted);font-size:13px}
+  .seg-invalid{background:var(--bad);color:#fff;border-radius:3px;padding:0 1px;cursor:help}
+  .seg-control{background:var(--warn-bg);color:var(--warn);border-radius:3px;padding:0 1px;cursor:help}
+  .seg-nul{background:#e5e7eb;color:#6b7280;border-radius:3px;padding:0 1px;cursor:help}
+  .seg-legit-repl{outline:1px dashed var(--muted);cursor:help}
+  .legend{font-size:12px;color:var(--muted);margin-top:6px}
+  .pixels{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;margin-top:10px}
+  .pix{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:help}
+  .pix .sw{height:34px;border-radius:6px;border:1px solid rgba(0,0,0,.18);margin-bottom:6px}
+  .pix .rgb{font-family:var(--mono);font-size:11.5px}
+  .pix .hex{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .pix .lab{font-size:11px;margin-top:2px}
+  .pix.pad{opacity:.65}
+  pre.out{background:#111827;color:#e5e7eb;border-radius:10px;padding:12px;font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;margin:6px 0}
+  details summary{cursor:pointer;font-weight:700}
+  .check{display:flex;gap:8px;align-items:flex-start;margin:12px 0}
+  .check input{margin-top:4px}
+  .check label{margin:0;color:var(--ink);font-size:13.5px}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 32px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <h1>RGB文字コード・デコーダ <span class="badge">Pixel</span></h1>
+  <p>「RGBで出力された文字データ」を UTF-8 テキストに戻して読むための変換ツールです。</p>
+  <div class="formula">UTF-8 bytes → 3バイトずつ [R,G,B] 画素 → 3の倍数に満たなければ末尾を 0x00 でパディング</div>
+  <p class="note">マルチバイト文字（日本語・絵文字）は画素境界を跨ぐことがあります。そのためデコード時は画素ごとに分けず、全バイトを1本の <code>Uint8Array</code> に結合して <code>TextDecoder("utf-8")</code> で一括デコードします。</p>
+  <nav class="row" aria-label="ページ内移動">
+    <a class="btnlink" href="#imageCard">↓ 画像を挿入してテキストに変換</a>
+    <a class="btnlink" href="#encoderCard">↓ テキストを画像にする（PNG / SVG）</a>
+    <a class="btnlink" href="#inputCard">↓ コード表記をRGBに変換して読む</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 画像挿入 → テキスト変換（トップ） -->
+  <section class="card full" id="imageCard">
+    <h2>1. 画像を挿入 → テキストに変換</h2>
+    <h3>画像を挿入</h3>
+    <div class="drop" id="dropZone">
+      <div id="dropHint">ここに画像をドラッグ＆ドロップ、または
+        <button type="button" id="fileButton">ファイルを選択</button>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+      <img id="imagePreview" alt="読み込み画像のプレビュー" style="display:none">
+      <div id="imageInfo" class="note" style="margin-top:8px"></div>
+      <div class="row" id="imageActions" style="display:none;justify-content:center">
+        <button type="button" id="clearImage">画像をクリア</button>
+      </div>
+    </div>
+    <div class="check">
+      <input type="checkbox" id="skipTransparent" checked>
+      <label for="skipTransparent">
+        透明／半透明の画素（Alpha &lt; 255）をデータから除外する
+        <span class="note" style="display:block">ハート型などのマスク画像では「形の外側」の透明画素は文字データではありません。半透明画素にRGBデータを埋め込んだ画像を読む場合はOFFにしてください（ただし半透明画素のRGBはCanvas経由で精度が落ちます）。</span>
+      </label>
+    </div>
+    <p class="note">※ JPEG 等の非可逆圧縮画像では RGB 値が変質するため、正しく復号できないことがあります。元のバイト値がそのまま残る PNG 等をお使いください。</p>
+    <h3>変換後のテキスト</h3>
+    <div class="row wrap" style="justify-content:space-between">
+      <span class="note">現在の入力元: <span class="badge" id="sourceBadge">テキスト</span> <span class="note" id="formatInfo"></span></span>
+      <button type="button" class="primary" id="copyDecoded">テキストをコピー</button>
+    </div>
+    <label>変換後の UTF-8 テキスト</label>
+    <div id="decodedText"><span class="placeholder">RGBデータを入力すると、ここにテキストがリアルタイム表示されます。</span></div>
+    <p class="legend"><span class="seg-invalid">�</span> 不正なバイト列（置換文字）　<span class="seg-control">␁</span> 制御文字　<span class="seg-nul">␀</span> NUL（0x00）　※色付き部分にホバーするとバイト情報を表示します</p>
+    <div class="warningsBox" role="alert"></div>
+  </section>
+
+  <!-- エンコーダ / 文章を画像にする -->
+  <section class="card full" id="encoderCard">
+    <h2>2. 文章を画像にする（テキスト → RGB画像）</h2>
+    <p class="note">テキストを UTF-8 化し、3バイトごとに RGB 画素にして、選んだ形（マスク）の画素に順番に流し込みます。形の外側は透明（SVGでは薄い背景色）になり、生成した画像を上のデコーダで「透明／半透明画素を除外（既定ON）」で読み込むと元の文章に戻せます。</p>
+    <label for="encodeText">画像にする文章</label>
+    <textarea id="encodeText" rows="3">Pixel: こんにちは 🌈</textarea>
+
+    <label for="encodeShape">形</label>
+    <select id="encodeShape">
+      <option value="rect" selected>長方形グリッド</option>
+      <option value="heart">ハート</option>
+      <option value="circle">円</option>
+      <option value="diamond">ひし形</option>
+    </select>
+    <label for="encodeWidth">横幅（長方形のみ・空白で自動）</label>
+    <input type="number" id="encodeWidth" min="1" max="2048" placeholder="自動" style="width:140px">
+    <div class="check">
+      <input type="checkbox" id="encodeFaintBg" checked>
+      <label for="encodeFaintBg">SVGで形の外側も薄く表示する<span class="note" style="display:block">半透明（Alpha &lt; 255）なので、デコーダ側の除外設定ではデータとして数えません。</span></label>
+    </div>
+
+    <p class="note" id="encodeInfo"></p>
+    <div class="row">
+      <button type="button" class="primary" id="downloadPng">PNGでダウンロード</button>
+      <button type="button" class="primary" id="downloadSvg">SVGでダウンロード</button>
+    </div>
+    <div class="checker" style="display:inline-block;border:1px solid var(--line);border-radius:10px;line-height:0">
+      <canvas id="encodePreview" width="1" height="1" style="image-rendering:pixelated;width:360px;max-width:100%;height:auto;display:block"></canvas>
+    </div>
+
+    <h3>テキスト形式でも出力する</h3>
+    <p class="note">生成結果はデコーダにそのまま流し込めます。</p>
+    <h4>rgb(...) 形式</h4>
+    <pre class="out" id="outRgb"></pre>
+    <div class="row"><button type="button" data-copy-format="rgb">コピー</button><button type="button" data-load-format="rgb">デコーダに流し込む</button></div>
+
+    <h4>JSON配列 形式</h4>
+    <pre class="out" id="outJson"></pre>
+    <div class="row"><button type="button" data-copy-format="json">コピー</button><button type="button" data-load-format="json">デコーダに流し込む</button></div>
+
+    <h4>#RRGGBB 形式</h4>
+    <pre class="out" id="outHex"></pre>
+    <div class="row"><button type="button" data-copy-format="hex">コピー</button><button type="button" data-load-format="hex">デコーダに流し込む</button></div>
+  </section>
+
+  <!-- RGBテキスト貼り付け -->
+  <section class="card full" id="inputCard">
+    <h2>3. コード表記をRGBに変換して読む</h2>
+    <div class="warningsBox" role="alert"></div>
+    <p class="note">論文の核となる変換です。モデル等が出力した <code>rgb(...)</code>・JSON配列・HEX などのコード表記をRGB画素に戻し、そのバイト列をUTF-8テキストとして読みます。貼り付けると下に画素プレビュー・変換後テキスト・他表記への変換結果がその場で表示されます。</p>
+    <h3>コード表記のテキストを貼り付ける（入力）</h3>
+    <label for="inputText">コード表記のテキストをここに貼り付け（rgb(...) / JSON配列 / #RRGGBB / 数値列など）</label>
+    <textarea id="inputText" rows="8" spellcheck="false" placeholder="例: rgb(116, 104, 101) rgb(32, 98, 108)&#10;例: [[116, 104, 101], [32, 98, 108]]&#10;例: #746865 #20626c&#10;例: 116 104 101 32 98 108"></textarea>
+    <label for="formatSelect">入力形式（通常は「自動判定」）</label>
+    <select id="formatSelect">
+      <option value="auto" selected>自動判定</option>
+      <option value="rgb">rgb(...) / rgba(...) 表記</option>
+      <option value="numbers">JSON配列・タプル・数値の羅列</option>
+      <option value="hexHash">#RRGGBB 16進カラーコード</option>
+      <option value="hexBare">6桁HEX（#なし連続）</option>
+    </select>
+
+    <div class="row">
+      <span class="note">サンプル:</span>
+      <button type="button" data-preset="hello">Hello（英語＋パディング）</button>
+      <button type="button" data-preset="japanese">こんにちは 🌈（画素を跨ぐ）</button>
+      <button type="button" data-preset="invalid">不正バイト＋途中 0x00</button>
+    </div>
+
+    <div class="check">
+      <input type="checkbox" id="trimPadding" checked>
+      <label for="trimPadding">
+        末尾の連続する <code>0x00</code> をパディングとして除去する（trim_padding）
+        <span class="note" style="display:block">※ 本物の NUL 文字 (<code>U+0000</code>) も末尾にあると区別できず除去されます。途中にある 0x00 は除去されません。</span>
+      </label>
+    </div>
+
+    <h3>コード表記 → RGB画素プレビュー</h3>
+    <label for="codeCols">横幅（画素数・空白で自動）</label>
+    <input type="number" id="codeCols" min="1" max="4096" placeholder="自動" style="width:140px">
+    <p class="note" id="codeInfo">コード表記を貼り付けると、RGB画素としてここに表示されます。</p>
+    <div class="checker" style="display:inline-block;border:1px solid var(--line);border-radius:10px;line-height:0">
+      <canvas id="codePixelPreview" width="1" height="1" style="image-rendering:pixelated;width:360px;max-width:100%;height:auto;display:block"></canvas>
+    </div>
+
+    <h3>変換後のテキスト</h3>
+    <div id="codeDecodedText" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:56px;white-space:pre-wrap;word-break:break-all">（テキストはまだありません）</div>
+
+    <h3>変換結果をRGB表記で出力</h3>
+    <p class="note">貼り付けたコード表記はRGB画素に変換され、下記のRGB表記（rgb(...) 形式）として出力されます。</p>
+    <h4>rgb(...) 形式（RGB表記）</h4>
+    <pre class="out" id="codeOutRgb"></pre>
+    <div class="row"><button type="button" data-copy-code="rgb">コピー</button></div>
+
+    <p class="note">その他の表記でも出力します。</p>
+    <h4>JSON配列 形式</h4>
+    <pre class="out" id="codeOutJson"></pre>
+    <div class="row"><button type="button" data-copy-code="json">コピー</button></div>
+
+    <h4>#RRGGBB 形式</h4>
+    <pre class="out" id="codeOutHex"></pre>
+    <div class="row"><button type="button" data-copy-code="hex">コピー</button></div>
+
+    <h4>数値の羅列 形式</h4>
+    <pre class="out" id="codeOutNumbers"></pre>
+    <div class="row"><button type="button" data-copy-code="numbers">コピー</button></div>
+  </section>
+
+  <!-- 統計・検査 -->
+  <section class="card full">
+    <h2>4. 統計・ピクセル＆バイト検査ビュー</h2>
+    <div class="stats">
+      <div class="stat"><div class="k">画素数</div><div class="v" id="statPixels">0</div></div>
+      <div class="stat"><div class="k">総バイト数（パディング含む）</div><div class="v" id="statBytes">0</div></div>
+      <div class="stat"><div class="k">デコード対象バイト</div><div class="v" id="statEffective">0</div></div>
+      <div class="stat"><div class="k">末尾 0x00</div><div class="v" id="statPadding">0</div></div>
+      <div class="stat"><div class="k">文字数（コードポイント）</div><div class="v" id="statChars">0</div></div>
+      <div class="stat"><div class="k">UTF-8 エラー / 制御文字</div><div class="v" id="statInvalid">—</div></div>
+    </div>
+    <p class="note">各チップ＝1画素（3バイト）。ホバーで各バイトと、それが属する文字／種別を確認できます。画素を跨ぐ文字は「画素を跨ぐ文字」と表示されます。</p>
+    <div id="pixelNote" class="note"></div>
+    <div class="pixels" id="pixelGrid"></div>
+    <p class="note" id="pixelEmpty">まだ画素がありません。</p>
+  </section>
+</main>
+
+<footer>
+  仕様: UTF-8バイト列を3バイトずつ [R,G,B]（各0〜255）の画素に格納し、3の倍数に満たない場合は末尾を 0x00 でパディングしたもの。復号は全画素のバイトを結合し <code>new TextDecoder("utf-8", { fatal:false })</code> で一括デコードします。単一HTMLファイル・外部ライブラリなし・ブラウザ完結。
+</footer>
+
+<script>
+"use strict";
+/*PURE_START*/
+// ---------- 純粋関数（DOM非依存） ----------
+const hex2 = n => n.toString(16).padStart(2, "0");
+const clampByte = (v, warnings, label) => {
+  if (v < 0 || v > 255) { warnings.push(`範囲外の値 ${v}（${label}）を ${Math.max(0, Math.min(255, v))} に丸めました`); return Math.max(0, Math.min(255, v)); }
+  return v;
+};
+function pushTriplet(arr, r, g, b, warnings, label) { arr.push(clampByte(r, warnings, label), clampByte(g, warnings, label), clampByte(b, warnings, label)); }
+
+function isBareHex(text) {
+  if (/[\[\]()#]/.test(text)) return false;
+  const trimmed = text.trim();
+  const tokens = trimmed.split(/[\s,]+/).filter(Boolean);
+  if (!tokens.length) return false;
+  if (tokens.every(t => /^[0-9a-fA-F]{6}$/.test(t))) return true;
+  if (tokens.every(t => /^[0-9a-fA-F]{2}$/.test(t)) && /[a-fA-F]/.test(tokens.join(""))) return true;
+  // 連続形は区切りなし単一トークンのみ（空白区切りの10進数列との誤判定を防ぐ）
+  return !/\s/.test(trimmed) && /^[0-9a-fA-F]{6,}$/.test(trimmed) && trimmed.length % 6 === 0;
+}
+
+function parsePixelText(input, mode) {
+  const warnings = [];
+  const text = (input || "").trim();
+  if (!text) return { bytes: new Uint8Array(0), format: "（空）", warnings };
+  let resolved = mode || "auto";
+  if (resolved === "auto") {
+    if (/rgba?\s*\(/i.test(text)) resolved = "rgb";
+    else if (/#[0-9a-fA-F]{3,6}\b/.test(text)) resolved = "hexHash";
+    else if (isBareHex(text)) resolved = "hexBare";
+    else resolved = "numbers";
+  }
+  const arr = [];
+  let format = "";
+  if (resolved === "rgb") {
+    format = "rgb(...) 表記";
+    const re = /rgba?\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)(?:\s*,\s*-?\d+(?:\.\d+)?)?\s*\)/gi;
+    let m; while ((m = re.exec(text)) !== null) pushTriplet(arr, +m[1], +m[2], +m[3], warnings, "rgb()");
+    if (!arr.length) warnings.push("rgb(...) の形式が見つかりませんでした");
+  } else if (resolved === "hexHash") {
+    format = "#RRGGBB 16進コード";
+    const re = /#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g;
+    let m; while ((m = re.exec(text)) !== null) {
+      const h = m[1].length === 3 ? m[1].split("").map(c => c + c).join("") : m[1];
+      pushTriplet(arr, parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), warnings, "#" + m[1]);
+    }
+    if (!arr.length) warnings.push("#RRGGBB の形式が見つかりませんでした");
+  } else if (resolved === "hexBare") {
+    format = "6桁HEX（#なし）";
+    const tokens = text.trim().split(/[\s,]+/).filter(Boolean);
+    if (tokens.length && tokens.every(t => /^[0-9a-fA-F]{2}$/.test(t))) {
+      tokens.forEach(t => arr.push(parseInt(t, 16)));
+    } else {
+      const stripped = text.replace(/[\s,]+/g, "");
+      if (!/^[0-9a-fA-F]+$/.test(stripped)) { warnings.push("16進数として解釈できない文字が含まれます"); }
+      else if (stripped.length % 6 !== 0) { warnings.push(`16進文字列の長さ ${stripped.length} が6の倍数ではありません。末尾の端数は切り捨てられます`); }
+      for (let i = 0; i + 6 <= stripped.length; i += 6) {
+        const h = stripped.slice(i, i + 6);
+        pushTriplet(arr, parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), warnings, h);
+      }
+    }
+  } else {
+    format = "JSON配列 / タプル / 数値の羅列";
+    const nums = text.match(/-?\d+/g) || [];
+    if (!nums.length) warnings.push("数値が見つかりませんでした");
+    nums.forEach((s, i) => arr.push(clampByte(parseInt(s, 10), warnings, `${i + 1}番目の数値 ${s}`)));
+  }
+  if (arr.length % 3 !== 0) {
+    warnings.push(`バイト数が3の倍数ではありません（${arr.length}バイト）。末尾に 0x00 を ${3 - (arr.length % 3)} バイト補完して画素に揃えました`);
+    while (arr.length % 3 !== 0) arr.push(0);
+  }
+  return { bytes: Uint8Array.from(arr), format, warnings };
+}
+
+const trailingZeroCount = bytes => { let n = 0; while (n < bytes.length && bytes[bytes.length - 1 - n] === 0) n++; return n; };
+
+function bytesToPixels(bytes) {
+  const padded = new Uint8Array(Math.ceil(bytes.length / 3) * 3);
+  padded.set(bytes);
+  const px = [];
+  for (let i = 0; i < padded.length; i += 3) px.push([padded[i], padded[i + 1], padded[i + 2]]);
+  return { pixels: px, paddedBytes: padded, padCount: padded.length - bytes.length };
+}
+const bytesToRgbString = bytes => bytesToPixels(bytes).pixels.map(p => `rgb(${p[0]}, ${p[1]}, ${p[2]})`).join(" ");
+
+// 画像RGBAから「全画素バイト列」と「不透明画素のみのバイト列」を作る（マスク画像の透明画素除外用）
+function buildImageBytes(rgba, pixelCount) {
+  const all = new Uint8Array(pixelCount * 3);
+  let opaqueCount = 0;
+  for (let p = 0; p < pixelCount; p++) if (rgba[p * 4 + 3] === 255) opaqueCount++;
+  const opaque = new Uint8Array(opaqueCount * 3);
+  let j = 0;
+  for (let p = 0, q = 0; p < pixelCount; p++, q += 3) {
+    const i = p * 4;
+    all[q] = rgba[i]; all[q + 1] = rgba[i + 1]; all[q + 2] = rgba[i + 2];
+    if (rgba[i + 3] === 255) { opaque[j++] = all[q]; opaque[j++] = all[q + 1]; opaque[j++] = all[q + 2]; }
+  }
+  return { all, opaque, opaqueCount };
+}
+
+// UTF-8バイト列を文字セグメントに分割（不正列は「最大有効接頭辞」単位で1つの置換文字にまとめる近似）
+function scanUTF8(bytes) {
+  const segs = []; let i = 0;
+  const cont = b => b >= 0x80 && b <= 0xbf;
+  while (i < bytes.length) {
+    const b = bytes[i];
+    if (b < 0x80) { segs.push({ start: i, end: i + 1, valid: true, cp: b, text: String.fromCharCode(b) }); i++; continue; }
+    let len = 0;
+    if (b >= 0xc2 && b <= 0xdf) len = 2; else if (b >= 0xe0 && b <= 0xef) len = 3; else if (b >= 0xf0 && b <= 0xf4) len = 4;
+    if (!len) { segs.push({ start: i, end: i + 1, valid: false, cp: null, text: "�" }); i++; continue; }
+    let badAt = -1;
+    for (let k = 1; k < len; k++) {
+      if (i + k >= bytes.length) { badAt = k; break; }
+      const c = bytes[i + k];
+      if (!cont(c)) { badAt = k; break; }
+      if (k === 1 && ((b === 0xe0 && c < 0xa0) || (b === 0xed && c > 0x9f) || (b === 0xf0 && c < 0x90) || (b === 0xf4 && c > 0x8f))) { badAt = 1; break; }
+    }
+    if (badAt >= 0) {
+      const used = Math.max(1, Math.min(badAt, bytes.length - i));
+      segs.push({ start: i, end: i + used, valid: false, cp: null, text: "�" }); i += used; continue;
+    }
+    let cp;
+    if (len === 2) cp = ((b & 0x1f) << 6) | (bytes[i + 1] & 0x3f);
+    else if (len === 3) cp = ((b & 0x0f) << 12) | ((bytes[i + 1] & 0x3f) << 6) | (bytes[i + 2] & 0x3f);
+    else cp = ((b & 0x07) << 18) | ((bytes[i + 1] & 0x3f) << 12) | ((bytes[i + 2] & 0x3f) << 6) | (bytes[i + 3] & 0x3f);
+    segs.push({ start: i, end: i + len, valid: true, cp, text: String.fromCodePoint(cp) }); i += len;
+  }
+  return segs;
+}
+
+let emojiRe = null;
+try { emojiRe = new RegExp("\\p{Extended_Pictographic}", "u"); } catch (e) { /* 古いブラウザでは補助判定なし */ }
+function classifyChar(seg) {
+  if (!seg.valid) return "不正なバイト（置換文字）";
+  const cp = seg.cp;
+  if (cp === 0) return "NUL (0x00)";
+  if (cp < 32 || cp === 127) return "制御文字";
+  if (cp < 128) return "ASCII";
+  if ((emojiRe && emojiRe.test(seg.text)) || cp > 0xffff) return "絵文字などサプリメンタリ面";
+  if ((cp >= 0x3040 && cp <= 0x30ff) || (cp >= 0x3400 && cp <= 0x9fff) || (cp >= 0xac00 && cp <= 0xd7a3)) return "日本語などマルチバイト文字";
+  return "マルチバイト文字";
+}
+const isControlCp = cp => cp !== null && cp !== undefined && ((cp < 32 && cp !== 9 && cp !== 10 && cp !== 13) || cp === 127);
+
+// ---------- 文章→画像（形マスク） ----------
+function shapeMask(shape, W, H) {
+  const mask = new Array(W * H).fill(false);
+  const m = Math.min(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let inside;
+    if (shape === "heart") {
+      // 上部2円 + 下部逆三角形 の和集合（ドット絵サイズでも形が崩れにくい）
+      const nx = ((x + 0.5) / W - 0.5) * 2.6;
+      const ny = (0.5 - (y + 0.5) / H) * 2.25;
+      const inCircle = Math.hypot(nx + 0.55, ny - 0.45) <= 0.62 || Math.hypot(nx - 0.55, ny - 0.45) <= 0.62;
+      const inTri = ny <= 0.35 && ny >= -1.25 && Math.abs(nx) <= 1.05 * (ny + 1.25) / 1.6;
+      inside = inCircle || inTri;
+    } else if (shape === "circle" || shape === "diamond") {
+      const dx = ((x + 0.5) - W / 2) / (m / 2), dy = ((y + 0.5) - H / 2) / (m / 2);
+      inside = shape === "circle" ? (dx * dx + dy * dy <= 1) : (Math.abs(dx) + Math.abs(dy) <= 1);
+    } else inside = true; // rect
+    mask[y * W + x] = inside;
+  }
+  return mask;
+}
+
+// UTF-8バイト列を画素化し、形マスクのラスター順に流し込んだグリッドを作る
+function buildShapeImage(bytes, shape, rectWidth) {
+  const { pixels, padCount } = bytesToPixels(bytes);
+  const need = pixels.length;
+  let W, H, mask;
+  if (shape === "rect") {
+    W = rectWidth && rectWidth > 0 ? Math.floor(rectWidth) : Math.max(1, Math.ceil(Math.sqrt(need)));
+    H = Math.max(1, Math.ceil(need / W));
+    mask = shapeMask("rect", W, H);
+  } else {
+    const aspect = shape === "heart" ? 0.82 : 1;
+    const fillEst = shape === "heart" ? 0.56 : shape === "circle" ? 0.78 : 0.5;
+    const minAsp = shape === "heart" ? 0.65 : 0.85, maxAsp = shape === "heart" ? 1.0 : 1.15;
+    // 容量が需要に最も近い（余りが最小の）サイズを選ぶ。余りが多いと形の末尾が欠けるため
+    const startW = Math.max(3, Math.ceil(Math.sqrt(need / (fillEst * aspect))) - 2);
+    let best = null;
+    for (let cw = startW; cw <= Math.min(1024, startW + 12); cw++) {
+      const hMin = Math.max(3, Math.floor(cw * minAsp)), hMax = Math.min(1024, Math.ceil(cw * maxAsp));
+      for (let ch = hMin; ch <= hMax; ch++) {
+        const cm = shapeMask(shape, cw, ch);
+        const cap = cm.reduce((n, v) => n + (v ? 1 : 0), 0);
+        if (cap < need) continue;
+        const score = [cap - need, Math.abs(ch / cw - aspect), cw * ch];
+        if (!best || score[0] < best.score[0] || (score[0] === best.score[0] && (score[1] < best.score[1] || (score[1] === best.score[1] && score[2] < best.score[2])))) best = { W: cw, H: ch, mask: cm, score };
+      }
+    }
+    if (best) { W = best.W; H = best.H; mask = best.mask; }
+    else {
+      let found = false;
+      for (W = startW + 13; W <= 1024; W++) {
+        H = Math.max(3, Math.round(W * aspect));
+        mask = shapeMask(shape, W, H);
+        if (mask.reduce((n, v) => n + (v ? 1 : 0), 0) >= need) { found = true; break; }
+      }
+      if (!found) return { error: "文章が長すぎて形に収まりません（上限1024px）。長方形グリッドをお試しください" };
+    }
+  }
+  const capacity = mask.reduce((n, v) => n + (v ? 1 : 0), 0);
+  const cells = new Array(W * H).fill(null);
+  let k = 0;
+  for (let i = 0; i < cells.length && k < need; i++) if (mask[i]) cells[i] = pixels[k++];
+  return { width: W, height: H, mask, cells, capacity, used: need, padCount, byteLength: bytes.length };
+}
+
+// グリッド→SVG文字列（横方向の同一色ランをpathにまとめる。形の外側は薄い背景＝半透明）
+function buildSvgString(img, faintBg) {
+  const { width: W, height: H, mask, cells } = img;
+  const runsByColor = new Map();
+  const bgRuns = [];
+  const runPath = (x, y, len) => `M${x} ${y}h${len}v1h${-len}z`;
+  for (let y = 0; y < H; y++) {
+    let x = 0;
+    while (x < W) {
+      const i = y * W + x, cell = cells[i];
+      const key = cell ? cell.join(",") : null;
+      let len = 1;
+      while (x + len < W) {
+        const c2 = cells[y * W + x + len], k2 = c2 ? c2.join(",") : null;
+        if (k2 !== key) break;
+        len++;
+      }
+      if (cell) {
+        const hex = "#" + cell.map(hex2).join("");
+        if (!runsByColor.has(hex)) runsByColor.set(hex, []);
+        runsByColor.get(hex).push(runPath(x, y, len));
+      } else if (!mask[i]) bgRuns.push(runPath(x, y, len));
+      x += len;
+    }
+  }
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" shape-rendering="crispEdges">\n`;
+  if (faintBg && bgRuns.length) s += `<path fill="#94a3b8" fill-opacity="0.35" d="${bgRuns.join(" ")}"/>\n`;
+  for (const [hex, ds] of runsByColor) s += `<path fill="${hex}" d="${ds.join(" ")}"/>\n`;
+  return s + "</svg>\n";
+}
+
+// バイト列→各種コード表記（rgb(...) / JSON / HEX / 数値列）
+function bytesToCodeFormats(bytes) {
+  const { pixels, paddedBytes } = bytesToPixels(bytes);
+  return {
+    rgb: pixels.map(p => `rgb(${p[0]}, ${p[1]}, ${p[2]})`).join(" "),
+    json: JSON.stringify(pixels),
+    hex: pixels.map(p => "#" + p.map(hex2).join("")).join(" "),
+    numbers: [...paddedBytes].join(" ")
+  };
+}
+function pixelGridDims(count, cols) {
+  const c = cols && cols > 0 ? Math.floor(cols) : Math.max(1, Math.ceil(Math.sqrt(count || 1)));
+  return { cols: c, rows: Math.max(1, Math.ceil(count / c)) };
+}
+/*PURE_END*/
+
+// ---------- DOM部 ----------
+const $ = id => document.getElementById(id);
+const decoder = new TextDecoder("utf-8", { fatal: false });
+const state = { image: null, plainText: "", lastEncode: { rgb: "", json: "", hex: "", pixels: [] } };
+
+function copyText(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+  ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); return Promise.resolve();
+}
+function flashButton(btn, label) { const o = btn.textContent; btn.textContent = label; setTimeout(() => btn.textContent = o, 1200); }
+
+function controlGlyph(seg) {
+  const cp = seg.cp;
+  if (cp === 0) return "␀";
+  if (cp === 9) return "\t"; if (cp === 10) return "\n"; if (cp === 13) return "\r";
+  return String.fromCodePoint(0x2400 + cp);
+}
+
+const CODE_PREVIEW_CAP = 200000;
+function renderCodePanel(bytes) {
+  const formats = bytesToCodeFormats(bytes);
+  state.lastCodeFormats = formats;
+  $("codeOutRgb").textContent = formats.rgb;
+  $("codeOutJson").textContent = formats.json;
+  $("codeOutHex").textContent = formats.hex;
+  $("codeOutNumbers").textContent = formats.numbers;
+  $("codeDecodedText").textContent = state.plainText || "（テキストはまだありません）";
+  const { pixels } = bytesToPixels(bytes);
+  const canvas = $("codePixelPreview");
+  if (!pixels.length || pixels.length > CODE_PREVIEW_CAP) {
+    canvas.width = 1; canvas.height = 1;
+    canvas.getContext("2d").clearRect(0, 0, 1, 1);
+    $("codeInfo").textContent = pixels.length ? `画素数が多すぎるためプレビューを省略しています（${pixels.length}画素）` : "コード表記を貼り付けると、RGB画素としてここに表示されます。";
+    return;
+  }
+  const { cols, rows } = pixelGridDims(pixels.length, parseInt($("codeCols").value, 10) || 0);
+  canvas.width = cols; canvas.height = rows;
+  const ctx = canvas.getContext("2d");
+  const data = ctx.createImageData(cols, rows);
+  pixels.forEach((p, i) => { data.data[i * 4] = p[0]; data.data[i * 4 + 1] = p[1]; data.data[i * 4 + 2] = p[2]; data.data[i * 4 + 3] = 255; });
+  ctx.putImageData(data, 0, 0);
+  $("codeInfo").textContent = `${pixels.length}画素を ${cols}×${rows} のグリッドで表示（末尾0x00パディング ${trailingZeroCount(bytes)} バイトを含む）`;
+}
+
+function update() {
+  const warnings = []; let bytes, formatLabel;
+  if (state.image) {
+    const img = state.image;
+    const skip = $("skipTransparent").checked;
+    if (skip && img.opaqueCount > 0) {
+      bytes = img.bytesOpaque;
+      formatLabel = `画像: ${img.name} (${img.w}×${img.h}) / 不透明画素のみ ${img.opaqueCount}画素を採用（除外 ${img.total - img.opaqueCount}画素）`;
+    } else {
+      bytes = img.bytesAll;
+      formatLabel = `画像: ${img.name} (${img.w}×${img.h}) / 全 ${img.total}画素`;
+      if (skip) warnings.push("不透明な画素が無いため、全画素でデコードしています。半透明画素にデータがある場合は「透明／半透明画素を除外する」をOFFにしてください");
+    }
+    if (img.type === "image/jpeg") warnings.push("JPEG画像です。非可逆圧縮によりRGB値が変質しているため、正しく復号できない可能性があります（PNG等が推奨です）");
+  }
+  else { const p = parsePixelText($("inputText").value, $("formatSelect").value); bytes = p.bytes; formatLabel = p.format; warnings.push(...p.warnings); }
+
+  const trim = $("trimPadding").checked;
+  const trail = trailingZeroCount(bytes);
+  const effective = trim ? bytes.slice(0, bytes.length - trail) : bytes;
+  const plain = decoder.decode(effective);           // 仕様どおり一括デコード
+  state.plainText = plain;
+  const segs = scanUTF8(effective);
+  const invalidSegs = segs.filter(s => !s.valid);
+  const controlSegs = segs.filter(s => s.valid && isControlCp(s.cp));
+  if (invalidSegs.length) warnings.push(`不正なUTF-8バイト列が ${invalidSegs.length} 箇所あります（赤色の � で表示）。元データのRGB値が壊れている可能性があります`);
+
+  // 警告（画像変換カードとテキスト入力カードの両方に表示）
+  document.querySelectorAll(".warningsBox").forEach(wBox => {
+    if (warnings.length) {
+      wBox.style.display = "block"; wBox.innerHTML = "";
+      const title = document.createElement("strong"); title.textContent = "⚠ 警告（処理は継続しています）"; wBox.appendChild(title);
+      const ul = document.createElement("ul");
+      [...new Set(warnings)].forEach(w => { const li = document.createElement("li"); li.textContent = w; ul.appendChild(li); });
+      wBox.appendChild(ul);
+    } else wBox.style.display = "none";
+  });
+
+  // 統計
+  $("sourceBadge").textContent = state.image ? "画像" : "テキスト";
+  $("formatInfo").textContent = formatLabel ? `検出形式: ${formatLabel}` : "";
+  $("statPixels").textContent = String(bytes.length / 3);
+  $("statBytes").textContent = String(bytes.length);
+  $("statEffective").textContent = String(effective.length);
+  $("statPadding").textContent = trail === 0 ? "0" : (trim ? `除去 ${trail}` : `残存 ${trail}（trim OFF）`);
+  $("statChars").textContent = String([...plain].length);
+  const invEl = $("statInvalid");
+  invEl.textContent = invalidSegs.length || controlSegs.length ? `${invalidSegs.length} 箇所 / 制御 ${controlSegs.length}` : "なし";
+  invEl.style.color = invalidSegs.length ? "var(--bad)" : (controlSegs.length ? "var(--warn)" : "inherit");
+
+  // デコード結果（ハイライト付き、textContentで安全に構築）
+  const out = $("decodedText"); out.innerHTML = "";
+  if (!effective.length) { const s = document.createElement("span"); s.className = "placeholder"; s.textContent = bytes.length ? "（バイト列はありますが、trim_padding により全て除去されました）" : "RGBデータを入力すると、ここにテキストがリアルタイム表示されます。"; out.appendChild(s); }
+  else segs.forEach(seg => {
+    const span = document.createElement("span");
+    const hex = [...bytes.slice(seg.start, seg.end)].map(b => hex2(b)).join(" ");
+    if (!seg.valid) { span.className = "seg-invalid"; span.textContent = "�"; }
+    else if (seg.cp === 0) { span.className = "seg-nul"; span.textContent = controlGlyph(seg); }
+    else if (isControlCp(seg.cp)) { span.className = "seg-control"; span.textContent = controlGlyph(seg); }
+    else { span.textContent = seg.text; if (seg.cp === 0xfffd) span.className = "seg-legit-repl"; }
+    span.title = `バイト: ${hex} / ${classifyChar(seg)}`;
+    out.appendChild(span);
+  });
+
+  renderPixels(bytes, effective.length, segs);
+  renderCodePanel(bytes);
+}
+
+const PIXEL_CAP = 800;
+function renderPixels(bytes, effectiveLen, segs) {
+  const grid = $("pixelGrid"); grid.innerHTML = "";
+  const total = bytes.length / 3;
+  $("pixelEmpty").style.display = total ? "none" : "block";
+  const show = Math.min(total, PIXEL_CAP);
+  $("pixelNote").textContent = total > PIXEL_CAP ? `画素数が多いため、先頭 ${PIXEL_CAP} 画素のみ表示しています（全 ${total} 画素をデコード済み）。` : (total ? `全 ${total} 画素を表示中。` : "");
+  const segAt = idx => segs.find(s => idx >= s.start && idx < s.end);
+  for (let p = 0; p < show; p++) {
+    const i = p * 3, r = bytes[i], g = bytes[i + 1], b = bytes[i + 2];
+    const card = document.createElement("div"); card.className = "pix" + (i >= effectiveLen ? " pad" : "");
+    const sw = document.createElement("div"); sw.className = "sw"; sw.style.background = `rgb(${r},${g},${b})`;
+    const rgb = document.createElement("div"); rgb.className = "rgb"; rgb.textContent = `rgb(${r}, ${g}, ${b})`;
+    const hx = document.createElement("div"); hx.className = "hex"; hx.textContent = [r, g, b].map(hex2).join(" ");
+    const lab = document.createElement("div"); lab.className = "lab";
+    const titleLines = [`画素 #${p + 1}: rgb(${r}, ${g}, ${b}) = ${[r, g, b].map(hex2).join(" ")}`];
+    for (let k = 0; k < 3; k++) {
+      const idx = i + k, seg = idx < effectiveLen ? segAt(idx) : null;
+      titleLines.push(`  ${hex2(bytes[idx])}${seg ? ` → 「${seg.valid && !isControlCp(seg.cp) && seg.cp !== 0 ? seg.text : (seg.valid ? controlGlyph(seg) : "�")}」 ${classifyChar(seg)}${seg.start !== idx ? "（文字の途中）" : ""}` : " → パディング (0x00)"}`);
+    }
+    if (i >= effectiveLen) lab.textContent = "パディング 0x00";
+    else {
+      const over = segs.filter(s => s.start < i + 3 && s.end > i);
+      if (over.some(s => !s.valid)) lab.textContent = "⚠ 不正バイト含む";
+      else if (over.some(s => s.start < i || s.end > i + 3)) lab.textContent = "画素を跨ぐ文字";
+      else if (over.length) lab.textContent = classifyChar(over[0]);
+    }
+    card.title = titleLines.join("\n");
+    card.append(sw, rgb, hx, lab);
+    grid.appendChild(card);
+  }
+}
+
+// ---------- 画像入力 ----------
+function loadImageFile(file) {
+  if (!file || !file.type.startsWith("image/")) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const built = buildImageBytes(data, w * h);
+    state.image = { bytesAll: built.all, bytesOpaque: built.opaque, opaqueCount: built.opaqueCount, total: w * h, w, h, name: file.name, type: file.type };
+    const prev = $("imagePreview"); prev.src = url; prev.style.display = "block";
+    $("imageInfo").textContent = `${file.name}（${w}×${h} = ${w * h}画素）`;
+    $("imageActions").style.display = "flex";
+    update();
+  };
+  img.src = url;
+}
+function clearImage() {
+  state.image = null;
+  $("imagePreview").style.display = "none"; $("imagePreview").removeAttribute("src");
+  $("imageInfo").textContent = ""; $("imageActions").style.display = "none"; $("fileInput").value = "";
+}
+$("fileButton").addEventListener("click", () => $("fileInput").click());
+$("fileInput").addEventListener("change", e => loadImageFile(e.target.files[0]));
+$("clearImage").addEventListener("click", () => { clearImage(); update(); });
+const dz = $("dropZone");
+["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
+["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
+dz.addEventListener("drop", e => loadImageFile(e.dataTransfer.files && e.dataTransfer.files[0]));
+
+// ---------- 入力イベント ----------
+$("inputText").addEventListener("input", () => { if (state.image) clearImage(); update(); });
+$("formatSelect").addEventListener("change", update);
+$("trimPadding").addEventListener("change", update);
+$("skipTransparent").addEventListener("change", update);
+$("codeCols").addEventListener("input", update);
+document.querySelectorAll("[data-copy-code]").forEach(btn => btn.addEventListener("click", () => copyText((state.lastCodeFormats || {})[btn.dataset.copyCode] || "").then(() => flashButton(btn, "コピーしました！"))));
+$("copyDecoded").addEventListener("click", e => { copyText(state.plainText).then(() => flashButton(e.currentTarget, "コピーしました！")); });
+
+// ---------- プリセット ----------
+const enc = new TextEncoder();
+document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
+  const kind = btn.dataset.preset;
+  let str;
+  if (kind === "hello") str = bytesToRgbString(enc.encode("Hello"));
+  else if (kind === "japanese") str = bytesToRgbString(enc.encode("Pixel: こんにちは 🌈"));
+  else str = bytesToRgbString(Uint8Array.from([0x48, 0x00, 0x69, 0xff, 0xe3, 0x81, 0x82, 0x41, 0x0a])); // H \0 i / 不正FF + あ(跨ぐ) / A \n
+  clearImage();
+  $("inputText").value = str;
+  $("formatSelect").value = "auto";
+  update();
+  $("inputCard").scrollIntoView({ behavior: "smooth" });
+}));
+
+// ---------- エンコーダ（文章→画像） ----------
+function updateEncoder() {
+  const bytes = enc.encode($("encodeText").value);
+  const { pixels, padCount } = bytesToPixels(bytes);
+  const rgb = pixels.map(p => `rgb(${p[0]}, ${p[1]}, ${p[2]})`).join(" ");
+  const json = JSON.stringify(pixels);
+  const hex = pixels.map(p => "#" + p.map(hex2).join("")).join(" ");
+  state.lastEncode = { rgb, json, hex, pixels };
+  $("outRgb").textContent = rgb; $("outJson").textContent = json; $("outHex").textContent = hex;
+
+  const shape = $("encodeShape").value;
+  const rectWidth = parseInt($("encodeWidth").value, 10) || 0;
+  const img = buildShapeImage(bytes, shape, rectWidth);
+  state.lastShapeImage = img && !img.error ? img : null;
+  const canvas = $("encodePreview");
+  if (!img || img.error) {
+    canvas.width = 1; canvas.height = 1;
+    canvas.getContext("2d").clearRect(0, 0, 1, 1);
+    $("encodeInfo").textContent = img && img.error ? img.error : "";
+    $("downloadPng").disabled = true; $("downloadSvg").disabled = true;
+    return;
+  }
+  $("downloadPng").disabled = false; $("downloadSvg").disabled = false;
+  canvas.width = img.width; canvas.height = img.height;
+  const ctx = canvas.getContext("2d");
+  const data = ctx.createImageData(img.width, img.height);
+  img.cells.forEach((c, i) => { if (c) { data.data[i * 4] = c[0]; data.data[i * 4 + 1] = c[1]; data.data[i * 4 + 2] = c[2]; data.data[i * 4 + 3] = 255; } });
+  ctx.putImageData(data, 0, 0);
+  const shapeLabel = { rect: "長方形グリッド", heart: "ハート", circle: "円", diamond: "ひし形" }[shape];
+  $("encodeInfo").textContent = `UTF-8 ${bytes.length} バイト → ${pixels.length} 画素 / ${shapeLabel} ${img.width}×${img.height}（マスク ${img.capacity}画素中 ${img.used}画素使用・余り ${img.capacity - img.used}画素は透明）` + (padCount ? `（末尾パディング ${padCount} バイト）` : "（パディングなし）");
+}
+$("encodeText").addEventListener("input", updateEncoder);
+$("encodeShape").addEventListener("change", updateEncoder);
+$("encodeWidth").addEventListener("input", updateEncoder);
+$("encodeFaintBg").addEventListener("change", updateEncoder);
+document.querySelectorAll("[data-copy-format]").forEach(btn => btn.addEventListener("click", () => copyText(state.lastEncode[btn.dataset.copyFormat]).then(() => flashButton(btn, "コピーしました！"))));
+document.querySelectorAll("[data-load-format]").forEach(btn => btn.addEventListener("click", () => {
+  clearImage();
+  $("inputText").value = state.lastEncode[btn.dataset.loadFormat];
+  $("formatSelect").value = "auto";
+  update();
+  $("inputCard").scrollIntoView({ behavior: "smooth" });
+}));
+function downloadBlob(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$("downloadPng").addEventListener("click", () => {
+  if (!state.lastShapeImage) return;
+  $("encodePreview").toBlob(blob => downloadBlob(blob, "pixel-text.png"), "image/png");
+});
+$("downloadSvg").addEventListener("click", () => {
+  if (!state.lastShapeImage) return;
+  const svg = buildSvgString(state.lastShapeImage, $("encodeFaintBg").checked);
+  downloadBlob(new Blob([svg], { type: "image/svg+xml" }), "pixel-text.svg");
+});
+
+// 初期表示: 入力欄は空（貼り付け待ち）。サンプルはボタンで読み込めます
+updateEncoder();
+update();
+</script>
+</body>
+</html>
